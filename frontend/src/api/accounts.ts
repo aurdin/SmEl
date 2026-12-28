@@ -70,7 +70,7 @@ export const logout = async () => {
 }
 
 export const getCurrentUser = async () => {
-    const response = await apiClient.get<User>(
+    const response = await apiClient.get<User | null>(
         '/auth/me/',
     )
     return response.data

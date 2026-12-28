@@ -6,16 +6,36 @@ import { useLanguageStore } from '../stores/language'
 
 const languageStore = useLanguageStore()
 const messages = computed(() => translations[languageStore.locale])
+const props = withDefaults(
+    defineProps<{
+        mobile?: boolean
+        mobileOpen?: boolean
+    }>(),
+    {
+        mobile: false,
+        mobileOpen: false,
+    },
+)
+const emit = defineEmits<{
+    closeMobileMenu: []
+}>()
 </script>
 
 <template>
-    <nav class="main-navigation" :aria-label="messages.navigation.shopSections">
-        <RouterLink class="main-navigation__item" to="/">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" /></svg>
-            <span>{{ messages.navigation.home }}</span>
-        </RouterLink>
-
-        <RouterLink class="main-navigation__item main-navigation__item--catalog" to="/catalog">
+    <nav
+        :id="props.mobile ? 'site-navigation' : undefined"
+        class="main-navigation"
+        :class="{
+            'main-navigation--mobile': props.mobile,
+            'main-navigation--mobile-open': props.mobileOpen,
+        }"
+        :aria-label="messages.navigation.shopSections"
+    >
+        <RouterLink
+            class="main-navigation__item main-navigation__item--catalog"
+            to="/catalog"
+            @click="props.mobile && emit('closeMobileMenu')"
+        >
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM13 13h7v6h-7z" /></svg>
             <span>{{ messages.navigation.catalog }}</span>
         </RouterLink>
@@ -54,6 +74,8 @@ const messages = computed(() => translations[languageStore.locale])
     gap: clamp(.65rem, 1.4vw, 1.2rem);
     padding: .6rem clamp(1rem, 3vw, 2.75rem);
 }
+
+.main-navigation--mobile { display: none; }
 
 .main-navigation__item {
     display: inline-flex;
@@ -125,5 +147,22 @@ button.main-navigation__item { cursor: not-allowed; }
 
 @media (max-width: 767px) {
     .main-navigation { display: none; }
+
+    .main-navigation--mobile {
+        grid-template-columns: minmax(0, 1fr);
+        gap: .3rem;
+        margin-top: .9rem;
+        padding: .75rem;
+        border-radius: 1rem;
+        background: #515862;
+        box-shadow: inset 4px 4px 8px #25292e, inset -4px -4px 8px #4d545d;
+    }
+
+    .main-navigation--mobile.main-navigation--mobile-open { display: grid; }
+
+    .main-navigation--mobile .main-navigation__item {
+        height: 2.5rem;
+        justify-content: flex-start;
+    }
 }
 </style>

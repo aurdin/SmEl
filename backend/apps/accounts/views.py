@@ -127,9 +127,10 @@ class LogoutView(APIView):
 
 
 class MeView(APIView):
-    permission_classes = [IsAuthenticated]  # noqa: RUF012
-
     def get(self, request):
+        if not request.user.is_authenticated:
+            return Response(None, status=status.HTTP_200_OK)
+
         return Response(
             UserSerializer(request.user).data,
             status=status.HTTP_200_OK,

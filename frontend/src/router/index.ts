@@ -9,6 +9,10 @@ const router = createRouter({
 
     routes: [
         {
+            path: '/main',
+            redirect: { name: 'home' },
+        },
+        {
             path: '/',
             component: ShopLayout,
             children: [

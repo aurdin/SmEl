@@ -121,12 +121,12 @@ onUnmounted(() => {
 .site-footer {
     margin-top: 1.5rem;
     padding: .65rem clamp(1rem, 3vw, 2.75rem) .35rem;
-    color: #25364b;
+    color: #fff;
     font-size: 14px;
     line-height: 1.2;
     border-radius: 1.35rem 1.35rem 0 0;
-    background: #e9eef5;
-    box-shadow: 8px 8px 18px #c7cdd4, -8px -8px 18px #fff;
+    background: #1f2d3d;
+    box-shadow: 8px 8px 18px #a9b0b8, -8px -8px 18px #fff;
 }
 
 .site-footer__columns {
@@ -197,7 +197,7 @@ onUnmounted(() => {
     display: grid;
     gap: .5rem;
     padding: 0;
-    color: #526174;
+    color: #b8c5d6;
     line-height: 1.2;
     list-style: none;
 }
@@ -209,7 +209,7 @@ onUnmounted(() => {
 
 .site-footer__list a:hover,
 .site-footer__list a:focus-visible {
-    color: #1769aa;
+    color: #6fc0ff;
     text-decoration: underline;
 }
 
@@ -265,7 +265,7 @@ onUnmounted(() => {
 
     .site-footer__column {
         padding: .85rem 0;
-        border-bottom: 1px solid rgb(75 93 112 / 16%);
+        border-bottom: 1px solid rgb(255 255 255 / 14%);
     }
 
     .site-footer__heading {

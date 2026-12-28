@@ -5,6 +5,7 @@ import logoUrl from '../../pablic/SE.png'
 import englishFlagUrl from '../../pablic/flags/en.svg'
 import ukrainianFlagUrl from '../../pablic/flags/ua.svg'
 import russianFlagUrl from '../../pablic/flags/ru.svg'
+import MainNavigation from './MainNavigation.vue'
 import { translations, type Locale } from '../config/translations'
 import { useAuthStore } from '../stores/auth'
 import { useCartStore } from '../stores/cart'
@@ -67,6 +68,18 @@ const submitSearch = async () => {
             </form>
 
             <div class="site-header__actions">
+                <RouterLink
+                    class="site-header__action site-header__home"
+                    to="/"
+                    :aria-label="messages.navigation.home"
+                    :data-tooltip="messages.navigation.home"
+                >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" />
+                    </svg>
+                    <span>{{ messages.navigation.home }}</span>
+                </RouterLink>
+
                 <button class="site-header__action site-header__account" type="button"
                     :aria-label="messages.header.account" :data-tooltip="messages.header.account" @click="emit('openAuth')">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5" /><path d="M4.8 20c.7-3.2 3.4-5.1 7.2-5.1s6.5 1.9 7.2 5.1" /></svg>
@@ -106,12 +119,11 @@ const submitSearch = async () => {
             </div>
         </div>
 
-        <nav id="site-navigation" class="site-header__navigation"
-            :class="{ 'site-header__navigation--open': isMobileMenuOpen }"
-            :aria-label="messages.header.primaryNavigation">
-            <RouterLink to="/" @click="isMobileMenuOpen = false">{{ messages.navigation.home }}</RouterLink>
-            <RouterLink to="/catalog" @click="isMobileMenuOpen = false">{{ messages.navigation.catalog }}</RouterLink>
-        </nav>
+        <MainNavigation
+            mobile
+            :mobile-open="isMobileMenuOpen"
+            @close-mobile-menu="isMobileMenuOpen = false"
+        />
     </header>
 </template>
 
@@ -345,28 +357,6 @@ button.site-header__action { cursor: pointer; }
     outline-offset: 3px;
 }
 
-.site-header__navigation {
-    display: none;
-    gap: .75rem;
-    margin-top: 1rem;
-    padding-top: .85rem;
-    border-top: 1px solid rgb(255 255 255 / 18%);
-}
-
-.site-header__navigation a {
-    padding: .55rem 1rem;
-    color: inherit;
-    font-weight: 650;
-    text-decoration: none;
-    border-radius: .75rem;
-}
-
-.site-header__navigation a:hover,
-.site-header__navigation a.router-link-active {
-    color: #f0b900;
-    box-shadow: inset 3px 3px 6px #25292e, inset -3px -3px 6px #4d545d;
-}
-
 .site-header__menu-toggle { display: none; }
 
 .site-header__visually-hidden {
@@ -400,18 +390,6 @@ button.site-header__action { cursor: pointer; }
     .site-header__account, .site-header__favorite, .site-header__cart { display: none; }
     .site-header__language, .site-header__menu-toggle { width: 2rem; height: 2rem; }
     .site-header__menu-toggle { display: inline-flex; }
-    .site-header__navigation {
-        display: none;
-        flex-direction: column;
-        gap: .3rem;
-        margin-top: .9rem;
-        padding: .75rem;
-        border: 0;
-        border-radius: 1rem;
-        background: var(--surface-raised);
-        box-shadow: inset 4px 4px 8px #25292e, inset -4px -4px 8px #4d545d;
-    }
-    .site-header__navigation--open { display: flex; }
 }
 
 @media (min-width: 768px) and (max-width: 1100px) {
