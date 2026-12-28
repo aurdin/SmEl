@@ -61,7 +61,7 @@ onUnmounted(() => {
                 </h2>
                 <ul id="site-footer-buyers" v-show="sectionIsExpanded('buyers')" class="site-footer__list">
                     <li>{{ messages.footer.delivery }}</li>
-                    <li>{{ messages.footer.payment }}</li>
+                    <li><RouterLink to="/payment">{{ messages.footer.payment }}</RouterLink></li>
                     <li>{{ messages.footer.guarantees }}</li>
                     <li>{{ messages.footer.certificates }}</li>
                     <li>{{ messages.footer.consultation }}</li>
