@@ -71,8 +71,8 @@ const emit = defineEmits<{
 .main-navigation {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: clamp(.65rem, 1.4vw, 1.2rem);
-    padding: .6rem clamp(1rem, 3vw, 2.75rem);
+    gap: clamp(.5rem, 1.1vw, .95rem);
+    padding: .4rem clamp(1rem, 3vw, 2.75rem);
 }
 
 .main-navigation--mobile { display: none; }
@@ -84,8 +84,8 @@ const emit = defineEmits<{
     box-sizing: border-box;
     align-items: center;
     justify-content: center;
-    gap: .55rem;
-    padding: 0 .65rem;
+    gap: .4rem;
+    padding: 0 .55rem;
     color: #2b3b50;
     font: inherit;
     font-size: .9rem;
@@ -103,8 +103,8 @@ const emit = defineEmits<{
 button.main-navigation__item { cursor: not-allowed; }
 
 .main-navigation__item svg {
-    width: 1.2rem;
-    height: 1.2rem;
+    width: 1.05rem;
+    height: 1.05rem;
     flex: 0 0 auto;
     fill: none;
     stroke: currentColor;
@@ -151,8 +151,8 @@ button.main-navigation__item { cursor: not-allowed; }
     .main-navigation--mobile {
         grid-template-columns: minmax(0, 1fr);
         gap: .3rem;
-        margin-top: .9rem;
-        padding: .75rem;
+        margin-top: .65rem;
+        padding: .6rem;
         border-radius: 1rem;
         background: #515862;
         box-shadow: inset 4px 4px 8px #25292e, inset -4px -4px 8px #4d545d;
