@@ -79,7 +79,7 @@ const messages = computed(() => translations[languageStore.locale])
 
 <style scoped>
 .customer-links {
-    margin-top: 1.5rem;
+    margin-top: 1rem;
 }
 
 .customer-links__grid {
@@ -126,9 +126,9 @@ const messages = computed(() => translations[languageStore.locale])
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto;
     align-items: center;
-    gap: 1.5rem;
-    margin-top: 1.5rem;
-    padding: clamp(1.25rem, 3vw, 2rem);
+    gap: 1.2rem;
+    margin-top: 1rem;
+    padding: clamp(1rem, 2.5vw, 1.6rem);
     border-radius: 1.25rem;
     background: #e9eef5;
     box-shadow: 7px 7px 16px #c7cdd4, -7px -7px 16px #fff;
@@ -215,7 +215,7 @@ const messages = computed(() => translations[languageStore.locale])
     .interior-teaser {
         grid-template-columns: minmax(0, 1fr);
         align-items: stretch;
-        gap: 1.15rem;
+        gap: .9rem;
         border-radius: .9rem;
     }
 
