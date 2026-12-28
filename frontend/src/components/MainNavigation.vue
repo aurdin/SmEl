@@ -72,7 +72,7 @@ const emit = defineEmits<{
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: clamp(.4rem, .9vw, .75rem);
-    padding: .25rem clamp(1rem, 3vw, 2.75rem);
+    padding: .75rem clamp(1rem, 3vw, 2.75rem);
 }
 
 .main-navigation--mobile { display: none; }
