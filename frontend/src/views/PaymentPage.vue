@@ -103,8 +103,8 @@ const messages = computed(() => translations[languageStore.locale].payment)
     --payment-muted: #53627a;
     --payment-blue: #2678e8;
     display: grid;
-    gap: clamp(.9rem, 1.8vw, 1.4rem);
-    padding: clamp(.9rem, 2.5vw, 2rem);
+    gap: clamp(.75rem, 1.4vw, 1.1rem);
+    padding: clamp(.8rem, 2vw, 1.6rem);
     color: var(--payment-ink);
     background: var(--payment-bg);
 }
@@ -112,10 +112,10 @@ const messages = computed(() => translations[languageStore.locale].payment)
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: .65rem;
-    min-height: 2rem;
+    gap: .5rem;
+    min-height: 1.75rem;
     color: #34435b;
-    font-size: .92rem;
+    font-size: 13px;
 }
 .payment-breadcrumbs a { display: inline-flex; color: inherit; }
 .payment-breadcrumbs svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -129,57 +129,57 @@ const messages = computed(() => translations[languageStore.locale].payment)
     background: #e9edf5;
     box-shadow: 7px 7px 14px #c8ced9, -7px -7px 14px #fff;
 }
-.payment-intro__icon { width: clamp(6rem, 12vw, 9rem); height: clamp(6rem, 12vw, 9rem); border-radius: 1.8rem; }
+.payment-intro__icon { width: clamp(5rem, 8vw, 6.5rem); height: clamp(5rem, 8vw, 6.5rem); border-radius: 1.5rem; }
 .payment-intro__icon svg { width: 72%; height: 72%; fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .payment-intro__icon .payment-intro__check-circle { fill: var(--payment-blue); stroke: var(--payment-blue); }
 .payment-intro__icon .payment-intro__check { stroke: white; stroke-width: 3.5; }
-.payment-intro h1 { margin: 0; color: #17233b; font-size: clamp(2.15rem, 4.8vw, 3.65rem); font-weight: 750; line-height: 1.05; letter-spacing: -.035em; }
-.payment-intro p { max-width: 58rem; margin: .6rem 0 0; color: #28364e; font-size: clamp(1rem, 1.7vw, 1.35rem); line-height: 1.5; }
+.payment-intro h1 { margin: 0; color: #17233b; font-size: clamp(2rem, 3.2vw, 2.6rem); font-weight: 750; line-height: 1.05; letter-spacing: -.035em; }
+.payment-intro p { max-width: 58rem; margin: .6rem 0 0; color: #28364e; font-size: 15px; line-height: 1.45; }
 .payment-currency {
     display: flex;
     align-items: center;
-    gap: 1rem;
-    min-height: 3.6rem;
-    padding: .55rem 1.2rem;
+    gap: .75rem;
+    min-height: 3rem;
+    padding: .45rem 1rem;
     border: 1px solid rgba(74, 137, 232, .24);
     border-radius: 1.35rem;
     color: #176bd5;
     background: #d8e7ff;
     box-shadow: 5px 5px 10px #c8ced9, -5px -5px 10px #fff;
-    font-size: clamp(1rem, 1.6vw, 1.25rem);
+    font-size: 15px;
 }
-.payment-currency__icon { display: grid; width: 2.5rem; height: 2.5rem; flex: 0 0 auto; place-items: center; border-radius: 50%; color: white; background: #2879eb; font-family: Georgia, serif; font-size: 1.7rem; font-weight: 700; }
+.payment-currency__icon { display: grid; width: 2.15rem; height: 2.15rem; flex: 0 0 auto; place-items: center; border-radius: 50%; color: white; background: #2879eb; font-family: Georgia, serif; font-size: 1.45rem; font-weight: 700; }
 .payment-grid { display: grid; grid-template-columns: .88fr 1.12fr; gap: clamp(1rem, 2vw, 1.5rem); align-items: stretch; }
 .payment-card {
     min-width: 0;
-    padding: clamp(1rem, 2vw, 1.6rem);
+    padding: clamp(.85rem, 1.6vw, 1.3rem);
     border: 1px solid rgba(255,255,255,.8);
     border-radius: 1.8rem;
     background: #e9edf5;
     box-shadow: 9px 9px 18px #c8ced9, -9px -9px 18px #fff;
 }
-.payment-card__icon { width: 6rem; height: 6rem; margin-bottom: .75rem; border-radius: 1.45rem; }
-.payment-card__icon svg { width: 3.5rem; height: 3.5rem; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-.payment-card h2 { margin: 0 0 1rem; color: #17233b; font-size: clamp(1.35rem, 2.2vw, 1.8rem); line-height: 1.2; }
-.payment-card__description { margin: 0; color: #28364e; font-size: clamp(1rem, 1.5vw, 1.2rem); line-height: 1.55; }
+.payment-card__icon { width: 5rem; height: 5rem; margin-bottom: .6rem; border-radius: 1.2rem; }
+.payment-card__icon svg { width: 3rem; height: 3rem; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.payment-card h2 { margin: 0 0 .75rem; color: #17233b; font-size: clamp(1.2rem, 1.8vw, 1.45rem); line-height: 1.2; }
+.payment-card__description { margin: 0; color: #28364e; font-size: 15px; line-height: 1.45; }
 .payment-card__description :deep(strong) { font-weight: 750; }
-.payment-card__address { display: flex; align-items: flex-start; gap: .9rem; margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid #cbd2de; }
+.payment-card__address { display: flex; align-items: flex-start; gap: .7rem; margin-top: .9rem; padding-top: .75rem; border-top: 1px solid #cbd2de; }
 .payment-card__address svg { width: 1.8rem; height: 1.8rem; flex: 0 0 auto; fill: none; stroke: #52617a; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.payment-card__address p { margin: 0; color: #28364e; font-size: clamp(1.05rem, 1.6vw, 1.25rem); line-height: 1.45; }
-.payment-subcards { display: grid; gap: .8rem; }
-.payment-subcard { display: flex; align-items: flex-start; gap: .9rem; padding: .8rem; border: 1px solid rgba(255,255,255,.6); border-radius: 1.25rem; background: #e5eaf3; box-shadow: inset 3px 3px 7px #d0d6e0, inset -3px -3px 7px #fff; }
+.payment-card__address p { margin: 0; color: #28364e; font-size: 15px; line-height: 1.4; }
+.payment-subcards { display: grid; gap: .65rem; }
+.payment-subcard { display: flex; align-items: flex-start; gap: .75rem; padding: .7rem; border: 1px solid rgba(255,255,255,.6); border-radius: 1.25rem; background: #e5eaf3; box-shadow: inset 3px 3px 7px #d0d6e0, inset -3px -3px 7px #fff; }
 .payment-subcard__icon { width: 3.5rem; height: 3.5rem; border-radius: .9rem; }
 .payment-subcard__icon svg { width: 2rem; height: 2rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.payment-subcard h3 { margin: 0 0 .35rem; color: #17233b; font-size: clamp(1.05rem, 1.6vw, 1.3rem); line-height: 1.25; }
-.payment-subcard p { margin: 0; color: #28364e; font-size: clamp(.92rem, 1.25vw, 1.05rem); line-height: 1.42; }
-.payment-validity, .payment-warning { display: flex; align-items: center; gap: 1rem; padding: .8rem 1.2rem; border-radius: 1.35rem; }
+.payment-subcard h3 { margin: 0 0 .35rem; color: #17233b; font-size: 17px; line-height: 1.25; }
+.payment-subcard p { margin: 0; color: #28364e; font-size: 14px; line-height: 1.4; }
+.payment-validity, .payment-warning { display: flex; align-items: center; gap: .8rem; padding: .7rem 1rem; border-radius: 1.2rem; }
 .payment-validity { border: 1px solid rgba(255,255,255,.75); background: #e5eaf3; box-shadow: 6px 6px 12px #c8ced9, -6px -6px 12px #fff; }
-.payment-validity__icon { width: 3.6rem; height: 3.6rem; border-radius: 50%; }
-.payment-validity__icon svg { width: 2.5rem; height: 2.5rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.payment-validity h2, .payment-warning h2 { margin: 0; color: #17233b; font-size: clamp(1.1rem, 1.7vw, 1.4rem); }
-.payment-validity p, .payment-warning p { margin: .2rem 0 0; color: #28364e; font-size: clamp(.95rem, 1.4vw, 1.15rem); line-height: 1.45; }
+.payment-validity__icon { width: 3rem; height: 3rem; border-radius: 50%; }
+.payment-validity__icon svg { width: 2.1rem; height: 2.1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.payment-validity h2, .payment-warning h2 { margin: 0; color: #17233b; font-size: 18px; }
+.payment-validity p, .payment-warning p { margin: .2rem 0 0; color: #28364e; font-size: 14px; line-height: 1.4; }
 .payment-warning { border: 1px solid rgba(255,255,255,.8); background: #ffedc9; box-shadow: 6px 6px 12px #c8ced9, -6px -6px 12px #fff; }
-.payment-warning__icon { display: grid; width: 3.6rem; height: 3.6rem; flex: 0 0 auto; place-items: center; border-radius: 1rem; color: white; background: #f4b323; font-size: 2.4rem; font-weight: 800; line-height: 1; }
+.payment-warning__icon { display: grid; width: 3rem; height: 3rem; flex: 0 0 auto; place-items: center; border-radius: 1rem; color: white; background: #f4b323; font-size: 2rem; font-weight: 800; line-height: 1; }
 @media (max-width: 850px) { .payment-grid { grid-template-columns: 1fr; } }
 @media (max-width: 540px) {
     .payment-page { gap: 1rem; padding: 1rem; }
