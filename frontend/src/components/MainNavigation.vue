@@ -50,10 +50,10 @@ const emit = defineEmits<{
             <span>{{ messages.navigation.discounts }}</span>
         </button>
 
-        <button class="main-navigation__item" type="button" disabled>
+        <RouterLink class="main-navigation__item" to="/payment" @click="props.mobile && emit('closeMobileMenu')">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 10h18M7 15h4" /></svg>
             <span>{{ messages.navigation.payment }}</span>
-        </button>
+        </RouterLink>
 
         <button class="main-navigation__item" type="button" disabled>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h12v11H3zM15 10h4l3 3v4h-7z" /><circle cx="7.5" cy="18" r="1.5" /><circle cx="18.5" cy="18" r="1.5" /></svg>
