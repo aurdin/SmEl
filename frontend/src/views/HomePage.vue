@@ -91,13 +91,18 @@ const messages = computed(() => translations[languageStore.locale])
 .customer-links__button {
     display: inline-flex;
     min-width: 0;
-    height: 2.1rem;
+    height: 33.6px;
+    width: max-content;
+    max-width: 100%;
+    justify-self: center;
+    box-sizing: border-box;
     align-items: center;
     justify-content: center;
-    padding: 0 .8rem;
-    gap: .55rem;
+    padding: 0 .65rem;
+    gap: .4rem;
     color: #2b3b50;
     font: inherit;
+    font-size: 13px;
     font-weight: 650;
     line-height: 1.2;
     text-align: center;
@@ -140,7 +145,7 @@ const messages = computed(() => translations[languageStore.locale])
 
 .interior-teaser__image {
     display: block;
-    width: 50%;
+    width: 38%;
     height: auto;
     border-radius: 1rem;
     object-fit: cover;
@@ -158,7 +163,7 @@ const messages = computed(() => translations[languageStore.locale])
 .interior-teaser__title {
     margin: 0;
     color: #25364b;
-    font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+    font-size: clamp(1.15rem, 1.8vw, 1.45rem);
     line-height: 1.2;
 }
 
@@ -166,19 +171,23 @@ const messages = computed(() => translations[languageStore.locale])
     max-width: 42rem;
     margin: .5rem 0 0;
     color: #526174;
-    line-height: 1.5;
+    font-size: 14px;
+    line-height: 1.4;
 }
 
 .interior-teaser__button {
     display: inline-flex;
-    height: 2.1rem;
+    height: 33.6px;
+    width: max-content;
+    max-width: 100%;
     flex: 0 0 auto;
     align-items: center;
     justify-content: center;
     gap: .65rem;
-    padding: 0 1.15rem;
+    padding: 0 .85rem;
     color: #fff;
     font: inherit;
+    font-size: 13px;
     font-weight: 650;
     border: 0;
     border-radius: .9rem;
@@ -201,10 +210,7 @@ const messages = computed(() => translations[languageStore.locale])
 }
 
 @media (max-width: 1100px) {
-    .customer-links__button,
-    .interior-teaser__button {
-        height: 2rem;
-    }
+
 }
 
 @media (max-width: 767px) {
@@ -223,8 +229,12 @@ const messages = computed(() => translations[languageStore.locale])
         justify-content: stretch;
     }
 
+    .interior-teaser__image {
+        width: 42%;
+    }
+
     .interior-teaser__button {
-        width: 100%;
+        justify-self: start;
     }
 }
 </style>
