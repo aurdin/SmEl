@@ -119,8 +119,8 @@ onUnmounted(() => {
 
 <style scoped>
 .site-footer {
-    margin-top: 1.5rem;
-    padding: .65rem clamp(1rem, 3vw, 2.75rem) .35rem;
+    margin-top: 1rem;
+    padding: .5rem clamp(1rem, 3vw, 2.75rem) .3rem;
     color: #fff;
     font-size: 14px;
     line-height: 1.2;
@@ -140,7 +140,7 @@ onUnmounted(() => {
 }
 
 .site-footer__heading {
-    margin: 0 0 .85rem;
+    margin: 0 0 .6rem;
     font-size: 14px;
     line-height: 1.2;
 }
@@ -195,7 +195,7 @@ onUnmounted(() => {
 
 .site-footer__list {
     display: grid;
-    gap: .5rem;
+    gap: .4rem;
     padding: 0;
     color: #b8c5d6;
     line-height: 1.2;
@@ -218,8 +218,8 @@ onUnmounted(() => {
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
     gap: 1rem;
-    margin: 1.25rem calc(clamp(1rem, 3vw, 2.75rem) * -1) 0;
-    padding: .45rem clamp(1rem, 3vw, 2.75rem);
+    margin: .9rem calc(clamp(1rem, 3vw, 2.75rem) * -1) 0;
+    padding: .35rem clamp(1rem, 3vw, 2.75rem);
     color: #fff;
     font-size: 10px;
     background: #1769aa;
@@ -264,7 +264,7 @@ onUnmounted(() => {
     }
 
     .site-footer__column {
-        padding: .85rem 0;
+        padding: .65rem 0;
         border-bottom: 1px solid rgb(255 255 255 / 14%);
     }
 
@@ -288,14 +288,14 @@ onUnmounted(() => {
 
     .site-footer__content,
     .site-footer__list {
-        padding-top: .75rem;
+        padding-top: .55rem;
     }
 
     .site-footer__bottom {
         display: flex;
         flex-direction: column;
-        gap: .5rem;
-        margin: 1rem -1rem 0;
+        gap: .4rem;
+        margin: .8rem -1rem 0;
         padding: .45rem 1rem;
         font-size: 10px;
     }
