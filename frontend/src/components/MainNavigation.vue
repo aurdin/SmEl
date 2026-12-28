@@ -80,15 +80,18 @@ const emit = defineEmits<{
 .main-navigation__item {
     display: inline-flex;
     min-width: 0;
-    height: 2.1rem;
+    width: max-content;
+    max-width: 100%;
+    justify-self: center;
+    height: 33.6px;
     box-sizing: border-box;
     align-items: center;
     justify-content: center;
     gap: .3rem;
-    padding: 0 .45rem;
+    padding: 0 .65rem;
     color: #2b3b50;
     font: inherit;
-    font-size: .9rem;
+    font-size: 13px;
     font-weight: 650;
     line-height: 1.2;
     text-align: center;
@@ -142,7 +145,7 @@ button.main-navigation__item { cursor: not-allowed; }
 
 @media (min-width: 768px) and (max-width: 1100px) {
     .main-navigation { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .main-navigation__item { height: 2rem; }
+    .main-navigation__item { height: 33.6px; }
 }
 
 @media (max-width: 767px) {
@@ -161,7 +164,10 @@ button.main-navigation__item { cursor: not-allowed; }
     .main-navigation--mobile.main-navigation--mobile-open { display: grid; }
 
     .main-navigation--mobile .main-navigation__item {
-        height: 2.5rem;
+        height: 33.6px;
+        width: 100%;
+        max-width: none;
+        justify-self: stretch;
         justify-content: flex-start;
     }
 }
