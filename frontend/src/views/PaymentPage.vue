@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { RouterLink } from 'vue-router'
 import { translations } from '../config/translations'
 import { useLanguageStore } from '../stores/language'
 
@@ -9,172 +10,193 @@ const messages = computed(() => translations[languageStore.locale].payment)
 
 <template>
     <main class="payment-page">
-        <header class="payment-page__intro">
-            <span class="payment-page__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 10h18M7 15h3" /></svg>
+        <nav class="payment-breadcrumbs" :aria-label="messages.breadcrumbsLabel">
+            <RouterLink to="/" :aria-label="messages.home">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></svg>
+            </RouterLink>
+            <span class="payment-breadcrumbs__separator" aria-hidden="true">›</span>
+            <span>{{ messages.information }}</span>
+            <span class="payment-breadcrumbs__separator" aria-hidden="true">›</span>
+            <span aria-current="page">{{ messages.title }}</span>
+        </nav>
+
+        <header class="payment-intro">
+            <span class="payment-intro__icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64"><rect x="9" y="13" width="43" height="35" rx="7" /><path d="M10 25h41M17 38h12" /><circle cx="49" cy="48" r="12" class="payment-intro__check-circle" /><path d="m43 48 4 4 8-9" class="payment-intro__check" /></svg>
             </span>
-            <div>
+            <div class="payment-intro__copy">
                 <h1>{{ messages.title }}</h1>
                 <p>{{ messages.intro }}</p>
             </div>
         </header>
 
-        <div class="payment-page__grid">
-            <section class="payment-panel" aria-labelledby="individuals-title">
-                <div class="payment-panel__heading">
-                    <span class="payment-panel__heading-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21v-2a8 8 0 0 1 16 0v2z" /></svg>
-                    </span>
-                    <div>
-                        <h2 id="individuals-title">{{ messages.individuals }}</h2>
-                        <p>{{ messages.individualsIntro }}</p>
-                    </div>
-                </div>
+        <aside class="payment-currency" role="note">
+            <span class="payment-currency__icon" aria-hidden="true">i</span>
+            <strong>{{ messages.currencyNotice }}</strong>
+        </aside>
 
-                <div class="payment-methods">
-                    <article class="payment-method">
-                        <span class="payment-method__icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 10h18M7 15h3" /></svg>
-                        </span>
-                        <div><h3>{{ messages.bankCard }}</h3><p>{{ messages.bankCardDescription }}</p></div>
-                    </article>
-                    <article class="payment-method">
-                        <span class="payment-method__icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></svg>
-                        </span>
-                        <div><h3>{{ messages.cash }}</h3><p>{{ messages.cashDescription }}</p></div>
-                    </article>
-                    <article class="payment-method">
-                        <span class="payment-method__icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24"><path d="M3 10h18M5 10V7l7-4 7 4v3M6 10v9m4-9v9m4-9v9m4-9v9M3 21h18" /></svg>
-                        </span>
-                        <div><h3>{{ messages.bankTransfer }}</h3><p>{{ messages.bankTransferDescription }}</p></div>
-                    </article>
+        <section class="payment-grid" :aria-label="messages.optionsLabel">
+            <article class="payment-card payment-card--cash">
+                <span class="payment-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 48 48"><rect x="5" y="12" width="38" height="28" rx="6" /><path d="M8 19h32M13 31h8" /><circle cx="34" cy="31" r="2" /></svg>
+                </span>
+                <h2>{{ messages.cashTitle }}</h2>
+                <p class="payment-card__description" v-html="messages.cashDescription" />
+                <div class="payment-card__address">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></svg>
+                    <p>{{ messages.officeAddress }}</p>
                 </div>
-            </section>
+            </article>
 
-            <section class="payment-panel" aria-labelledby="businesses-title">
-                <div class="payment-panel__heading">
-                    <span class="payment-panel__heading-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m-6 5h4" /></svg>
-                    </span>
-                    <div>
-                        <h2 id="businesses-title">{{ messages.businesses }}</h2>
-                        <p>{{ messages.businessesIntro }}</p>
-                    </div>
+            <article class="payment-card payment-card--cashless">
+                <span class="payment-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 48 48"><path d="m5 17 19-12 19 12zM9 20v19m10-19v19m10-19v19m10-19v19M5 42h38" /></svg>
+                </span>
+                <h2>{{ messages.cashlessTitle }}</h2>
+                <div class="payment-subcards">
+                    <section class="payment-subcard">
+                        <span class="payment-subcard__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2" /><path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M8 13h8" /></svg>
+                        </span>
+                        <div>
+                            <h3>{{ messages.legalTitle }}</h3>
+                            <p>{{ messages.legalDescription }}</p>
+                        </div>
+                    </section>
+                    <section class="payment-subcard">
+                        <span class="payment-subcard__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21v-2a8 8 0 0 1 16 0v2z" /></svg>
+                        </span>
+                        <div>
+                            <h3>{{ messages.individualTitle }}</h3>
+                            <p>{{ messages.individualDescription }}</p>
+                        </div>
+                    </section>
                 </div>
+            </article>
+        </section>
 
-                <div class="payment-methods">
-                    <article class="payment-method">
-                        <span class="payment-method__icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8m-8 4h8" /></svg>
-                        </span>
-                        <div><h3>{{ messages.invoice }}</h3><p>{{ messages.invoiceDescription }}</p></div>
-                    </article>
-                    <article class="payment-method">
-                        <span class="payment-method__icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></svg>
-                        </span>
-                        <div><h3>{{ messages.vat }}</h3><p>{{ messages.vatDescription }}</p></div>
-                    </article>
-                    <article class="payment-method">
-                        <span class="payment-method__icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
-                        </span>
-                        <div><h3>{{ messages.flexible }}</h3><p>{{ messages.deferred }} {{ messages.partialPrepayment }}</p></div>
-                    </article>
-                </div>
-                <p class="payment-panel__note">{{ messages.termsNote }}</p>
-            </section>
-        </div>
-
-        <aside class="payment-address">
-            <span class="payment-address__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></svg>
+        <aside class="payment-validity">
+            <span class="payment-validity__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
             </span>
-            <div><h2>{{ messages.office }}</h2><p>{{ messages.officeAddress }}</p></div>
+            <div>
+                <h2>{{ messages.validityTitle }}</h2>
+                <p>{{ messages.validityDescription }}</p>
+            </div>
+        </aside>
+
+        <aside class="payment-warning" role="note">
+            <span class="payment-warning__icon" aria-hidden="true">!</span>
+            <div>
+                <h2>{{ messages.warningTitle }}</h2>
+                <p>{{ messages.warningDescription }}</p>
+            </div>
         </aside>
     </main>
 </template>
 
 <style scoped>
 .payment-page {
+    --payment-bg: #e9edf5;
+    --payment-ink: #202d45;
+    --payment-muted: #53627a;
+    --payment-blue: #2678e8;
     display: grid;
-    gap: clamp(1.5rem, 3vw, 2.5rem);
-    padding: clamp(1.25rem, 3vw, 2.75rem);
-    color: #25364b;
+    gap: clamp(1.15rem, 2.2vw, 1.8rem);
+    padding: clamp(1.1rem, 3vw, 2.6rem);
+    color: var(--payment-ink);
+    background: var(--payment-bg);
 }
-.payment-page__intro {
+.payment-breadcrumbs {
     display: flex;
     align-items: center;
-    gap: clamp(1rem, 2.5vw, 2rem);
-    padding: clamp(.5rem, 1.5vw, 1rem);
+    flex-wrap: wrap;
+    gap: .8rem;
+    min-height: 2rem;
+    color: #34435b;
+    font-size: .92rem;
 }
-.payment-page__icon, .payment-panel__heading-icon, .payment-method__icon, .payment-address__icon {
+.payment-breadcrumbs a { display: inline-flex; color: inherit; }
+.payment-breadcrumbs svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.payment-breadcrumbs__separator { color: #8490a2; font-size: 1.25rem; }
+.payment-intro { display: flex; align-items: center; gap: clamp(1.2rem, 3vw, 2.4rem); padding: .25rem .4rem .5rem; }
+.payment-intro__icon, .payment-card__icon, .payment-subcard__icon, .payment-validity__icon {
     display: grid;
     flex: 0 0 auto;
     place-items: center;
-    color: #1769aa;
-    background: #e9eef5;
-    box-shadow: 6px 6px 12px #c7cdd4, -6px -6px 12px #fff;
+    color: #34435f;
+    background: #e9edf5;
+    box-shadow: 7px 7px 14px #c8ced9, -7px -7px 14px #fff;
 }
-.payment-page__icon {
-    width: clamp(4rem, 7vw, 5.5rem);
-    height: clamp(4rem, 7vw, 5.5rem);
+.payment-intro__icon { width: clamp(6rem, 12vw, 9rem); height: clamp(6rem, 12vw, 9rem); border-radius: 1.8rem; }
+.payment-intro__icon svg { width: 72%; height: 72%; fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.payment-intro__icon .payment-intro__check-circle { fill: var(--payment-blue); stroke: var(--payment-blue); }
+.payment-intro__icon .payment-intro__check { stroke: white; stroke-width: 3.5; }
+.payment-intro h1 { margin: 0; color: #17233b; font-size: clamp(2.15rem, 4.8vw, 3.65rem); font-weight: 750; line-height: 1.05; letter-spacing: -.035em; }
+.payment-intro p { max-width: 58rem; margin: .8rem 0 0; color: #28364e; font-size: clamp(1rem, 1.7vw, 1.35rem); line-height: 1.5; }
+.payment-currency {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 4.1rem;
+    padding: .7rem 1.5rem;
+    border: 1px solid rgba(74, 137, 232, .24);
     border-radius: 1.35rem;
+    color: #176bd5;
+    background: #d8e7ff;
+    box-shadow: 5px 5px 10px #c8ced9, -5px -5px 10px #fff;
+    font-size: clamp(1rem, 1.6vw, 1.25rem);
 }
-.payment-page svg { width: 2rem; height: 2rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.payment-page__icon svg { width: 2.6rem; height: 2.6rem; }
-.payment-page h1 { margin: 0; color: #172235; font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.1; }
-.payment-page__intro p { margin: .55rem 0 0; color: #58677d; font-size: clamp(1rem, 1.7vw, 1.25rem); }
-.payment-page__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.75rem); align-items: stretch; }
-.payment-panel {
+.payment-currency__icon { display: grid; width: 2.5rem; height: 2.5rem; flex: 0 0 auto; place-items: center; border-radius: 50%; color: white; background: #2879eb; font-family: Georgia, serif; font-size: 1.7rem; font-weight: 700; }
+.payment-grid { display: grid; grid-template-columns: .88fr 1.12fr; gap: clamp(1rem, 2vw, 1.5rem); align-items: stretch; }
+.payment-card {
     min-width: 0;
-    padding: clamp(1.1rem, 2.3vw, 2rem);
-    border-radius: 1.5rem;
-    background: #e9eef5;
-    box-shadow: 9px 9px 18px #c7cdd4, -9px -9px 18px #fff;
+    padding: clamp(1.2rem, 2.5vw, 2rem);
+    border: 1px solid rgba(255,255,255,.8);
+    border-radius: 1.8rem;
+    background: #e9edf5;
+    box-shadow: 9px 9px 18px #c8ced9, -9px -9px 18px #fff;
 }
-.payment-panel__heading { display: flex; align-items: center; gap: 1rem; padding-bottom: 1.2rem; border-bottom: 1px solid #cbd3df; }
-.payment-panel__heading-icon { width: 4rem; height: 4rem; border-radius: 1rem; }
-.payment-panel__heading h2 { margin: 0; color: #172235; font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.2; }
-.payment-panel__heading p { margin: .35rem 0 0; color: #68778c; font-size: .92rem; }
-.payment-methods { display: grid; gap: .9rem; padding-top: 1.2rem; }
-.payment-method {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    min-height: 6.2rem;
-    padding: 1rem;
-    border-radius: 1.1rem;
-    background: #e9eef5;
-    box-shadow: 5px 5px 10px #c7cdd4, -5px -5px 10px #fff;
-}
-.payment-method__icon { width: 3.5rem; height: 3.5rem; border-radius: .9rem; }
-.payment-method__icon svg { width: 1.8rem; height: 1.8rem; }
-.payment-method h3 { margin: 0; color: #25364b; font-size: 1.05rem; line-height: 1.3; }
-.payment-method p { margin: .35rem 0 0; color: #68778c; font-size: .9rem; line-height: 1.45; }
-.payment-panel__note { margin: 1rem 0 0; color: #68778c; font-size: .88rem; line-height: 1.5; }
-.payment-address {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 1.1rem 1.5rem;
-    border-radius: 1.25rem;
-    background: #e9eef5;
-    box-shadow: 6px 6px 12px #c7cdd4, -6px -6px 12px #fff;
-}
-.payment-address__icon { width: 3rem; height: 3rem; border-radius: 50%; }
-.payment-address h2 { margin: 0; font-size: 1rem; color: #68778c; }
-.payment-address p { margin: .25rem 0 0; font-size: 1.05rem; font-weight: 650; color: #25364b; }
-@media (max-width: 900px) { .payment-page__grid { grid-template-columns: 1fr; } }
-@media (max-width: 520px) {
-    .payment-page { padding: 1rem; }
-    .payment-page__intro { align-items: flex-start; }
-    .payment-panel { padding: 1rem; border-radius: 1.1rem; }
-    .payment-panel__heading-icon { width: 3.2rem; height: 3.2rem; }
-    .payment-method { align-items: flex-start; padding: .85rem; }
-    .payment-method__icon { width: 2.8rem; height: 2.8rem; }
-    .payment-address { align-items: flex-start; padding: 1rem; }
+.payment-card__icon { width: 6rem; height: 6rem; margin-bottom: 1rem; border-radius: 1.45rem; }
+.payment-card__icon svg { width: 3.5rem; height: 3.5rem; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.payment-card h2 { margin: 0 0 1rem; color: #17233b; font-size: clamp(1.35rem, 2.2vw, 1.8rem); line-height: 1.2; }
+.payment-card__description { margin: 0; color: #28364e; font-size: clamp(1rem, 1.5vw, 1.2rem); line-height: 1.55; }
+.payment-card__description :deep(strong) { font-weight: 750; }
+.payment-card__address { display: flex; align-items: flex-start; gap: .9rem; margin-top: 1.6rem; padding-top: 1.35rem; border-top: 1px solid #cbd2de; }
+.payment-card__address svg { width: 1.8rem; height: 1.8rem; flex: 0 0 auto; fill: none; stroke: #52617a; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.payment-card__address p { margin: 0; color: #28364e; font-size: clamp(1.05rem, 1.6vw, 1.25rem); line-height: 1.45; }
+.payment-subcards { display: grid; gap: .8rem; }
+.payment-subcard { display: flex; align-items: flex-start; gap: .9rem; padding: 1rem; border: 1px solid rgba(255,255,255,.6); border-radius: 1.25rem; background: #e5eaf3; box-shadow: inset 3px 3px 7px #d0d6e0, inset -3px -3px 7px #fff; }
+.payment-subcard__icon { width: 3.5rem; height: 3.5rem; border-radius: .9rem; }
+.payment-subcard__icon svg { width: 2rem; height: 2rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.payment-subcard h3 { margin: 0 0 .35rem; color: #17233b; font-size: clamp(1.05rem, 1.6vw, 1.3rem); line-height: 1.25; }
+.payment-subcard p { margin: 0; color: #28364e; font-size: clamp(.92rem, 1.25vw, 1.05rem); line-height: 1.42; }
+.payment-validity, .payment-warning { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.5rem; border-radius: 1.35rem; }
+.payment-validity { border: 1px solid rgba(255,255,255,.75); background: #e5eaf3; box-shadow: 6px 6px 12px #c8ced9, -6px -6px 12px #fff; }
+.payment-validity__icon { width: 3.6rem; height: 3.6rem; border-radius: 50%; }
+.payment-validity__icon svg { width: 2.5rem; height: 2.5rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.payment-validity h2, .payment-warning h2 { margin: 0; color: #17233b; font-size: clamp(1.1rem, 1.7vw, 1.4rem); }
+.payment-validity p, .payment-warning p { margin: .2rem 0 0; color: #28364e; font-size: clamp(.95rem, 1.4vw, 1.15rem); line-height: 1.45; }
+.payment-warning { border: 1px solid rgba(255,255,255,.8); background: #ffedc9; box-shadow: 6px 6px 12px #c8ced9, -6px -6px 12px #fff; }
+.payment-warning__icon { display: grid; width: 3.6rem; height: 3.6rem; flex: 0 0 auto; place-items: center; border-radius: 1rem; color: white; background: #f4b323; font-size: 2.4rem; font-weight: 800; line-height: 1; }
+@media (max-width: 850px) { .payment-grid { grid-template-columns: 1fr; } }
+@media (max-width: 540px) {
+    .payment-page { gap: 1rem; padding: 1rem; }
+    .payment-intro { align-items: flex-start; gap: .9rem; }
+    .payment-intro__icon { width: 4.5rem; height: 4.5rem; border-radius: 1.1rem; }
+    .payment-intro h1 { font-size: clamp(1.8rem, 8vw, 2.4rem); }
+    .payment-intro p { margin-top: .5rem; font-size: .95rem; }
+    .payment-currency { gap: .7rem; padding: .65rem .8rem; border-radius: 1rem; }
+    .payment-currency__icon { width: 2.1rem; height: 2.1rem; }
+    .payment-card { padding: 1.1rem; border-radius: 1.25rem; }
+    .payment-card__icon { width: 4.5rem; height: 4.5rem; border-radius: 1.1rem; }
+    .payment-card__icon svg { width: 2.7rem; height: 2.7rem; }
+    .payment-subcard { gap: .7rem; padding: .8rem; }
+    .payment-subcard__icon { width: 2.8rem; height: 2.8rem; }
+    .payment-validity, .payment-warning { align-items: flex-start; padding: .9rem; border-radius: 1rem; }
+    .payment-validity__icon, .payment-warning__icon { width: 2.8rem; height: 2.8rem; }
+    .payment-validity__icon svg { width: 2rem; height: 2rem; }
+    .payment-warning__icon { font-size: 1.9rem; }
 }
 </style>
