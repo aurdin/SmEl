@@ -79,7 +79,7 @@ const messages = computed(() => translations[languageStore.locale])
 
 <style scoped>
 .customer-links {
-    margin-top: 1rem;
+    margin-top: .75rem;
 }
 
 .customer-links__grid {
@@ -126,9 +126,9 @@ const messages = computed(() => translations[languageStore.locale])
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto;
     align-items: center;
-    gap: 1.2rem;
-    margin-top: 1rem;
-    padding: clamp(1rem, 2.5vw, 1.6rem);
+    gap: 1rem;
+    margin-top: .75rem;
+    padding: clamp(.85rem, 2.2vw, 1.35rem);
     border-radius: 1.25rem;
     background: #e9eef5;
     box-shadow: 7px 7px 16px #c7cdd4, -7px -7px 16px #fff;
@@ -164,7 +164,7 @@ const messages = computed(() => translations[languageStore.locale])
 
 .interior-teaser__description {
     max-width: 42rem;
-    margin: .65rem 0 0;
+    margin: .5rem 0 0;
     color: #526174;
     line-height: 1.5;
 }
@@ -215,7 +215,7 @@ const messages = computed(() => translations[languageStore.locale])
     .interior-teaser {
         grid-template-columns: minmax(0, 1fr);
         align-items: stretch;
-        gap: .9rem;
+        gap: .75rem;
         border-radius: .9rem;
     }
 
