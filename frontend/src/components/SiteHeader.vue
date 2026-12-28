@@ -49,16 +49,16 @@ const submitSearch = async () => {
 
 <template>
     <header
-        class="rounded-b-3xl bg-[#1769aa] px-4 pb-[0.5rem] pt-[0.6rem] text-[#f3f5f7] shadow-[8px_8px_18px_#24282d,-8px_-8px_18px_#4c535c] max-[767px]:rounded-b-[1.15rem] max-[767px]:px-4 max-[767px]:pb-[0.55rem] max-[767px]:pt-[0.45rem] md:px-[clamp(1rem,3vw,2.75rem)]"
+        class="rounded-b-3xl bg-[#1769aa] px-4 pb-[0.4rem] pt-[0.45rem] text-[#f3f5f7] shadow-[8px_8px_18px_#24282d,-8px_-8px_18px_#4c535c] max-[767px]:rounded-b-[1.15rem] max-[767px]:px-4 max-[767px]:pb-[0.45rem] max-[767px]:pt-[0.35rem] md:px-[clamp(1rem,3vw,2.75rem)]"
     >
-        <div class="grid grid-cols-[auto_minmax(12rem,1fr)_auto] items-center gap-[clamp(0.75rem,1.6vw,1.5rem)] max-[767px]:grid-cols-[1fr_auto] max-[767px]:gap-x-[0.85rem] max-[767px]:gap-y-[0.5rem] min-[768px]:max-[1100px]:gap-[0.8rem]">
+        <div class="grid grid-cols-[auto_minmax(12rem,1fr)_auto] items-center gap-[clamp(0.65rem,1.4vw,1.25rem)] max-[767px]:grid-cols-[1fr_auto] max-[767px]:gap-x-[0.85rem] max-[767px]:gap-y-[0.4rem] min-[768px]:max-[1100px]:gap-[0.8rem]">
             <RouterLink
                 class="col-[1] row-[1] inline-flex items-center gap-[0.55rem] whitespace-nowrap text-inherit no-underline"
                 to="/"
                 :aria-label="messages.header.homeLinkAria"
             >
                 <img
-                    class="block h-[clamp(2.35rem,3.4vw,3.1rem)] w-[clamp(2.35rem,3.4vw,3.1rem)] object-contain max-[767px]:h-[2.2rem] max-[767px]:w-[2.2rem]"
+                    class="block h-[clamp(2.2rem,3.2vw,2.9rem)] w-[clamp(2.2rem,3.2vw,2.9rem)] object-contain max-[767px]:h-[2.05rem] max-[767px]:w-[2.05rem]"
                     :src="logoUrl"
                     :alt="messages.header.logoAlt"
                 >
