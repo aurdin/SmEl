@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Проектирование общей оболочки `ShopLayout.vue`.md",
+                "file": "AMD/AMD-021.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Проектирование общей оболочки `ShopLayout.vue`"
+              "title": "AMD-021"
             }
           }
         ]
@@ -188,8 +188,12 @@
       "bases:Создать новую базу": false
     }
   },
-  "active": "715dbe8000edf6d5",
+  "active": "9d0541e6752c7f9f",
   "lastOpenFiles": [
+    "STD/STD-002 — Единый визуальный стандарт SmEl.md",
+    "STD",
+    "AMD/AMD-021.md",
+    "AMD/STD-002 — Единый визуальный стандарт SmEl.md",
     "Технический план.md",
     "Техническое проектирование общей оболочки ShopLayout.vue.md",
     "Проектирование общей оболочки `ShopLayout.vue`.md",
