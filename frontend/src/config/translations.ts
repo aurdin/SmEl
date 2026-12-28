@@ -37,96 +37,23 @@ interface TranslationMessages {
         chooseInterior: string
     }
     payment: {
-        title: string; intro: string; individuals: string; individualsIntro: string;
-        bankCard: string; bankCardDescription: string; cash: string; cashDescription: string;
-        bankTransfer: string; bankTransferDescription: string; businesses: string; businessesIntro: string;
-        invoice: string; invoiceDescription: string; vat: string; vatDescription: string;
-        flexible: string; deferred: string; partialPrepayment: string; termsNote: string;
-        office: string; officeAddress: string;
-    }
-    promo: {
-        bannerAria: string
-        carouselRoleDescription: string
-        previousPhoto: string
-        nextPhoto: string
-        choosePhoto: string
-        showPhoto: string
-        resumeAutoplay: string
-        pauseAutoplay: string
-    }
-    footer: {
-        aria: string
-        homeLinkAria: string
-        logoAlt: string
-        description: string
-        buyers: string
-        delivery: string
-        payment: string
-        guarantees: string
-        certificates: string
-        consultation: string
-        contacts: string
-        address: string
-        openingHours: string[]
-        information: string
-        aboutStore: string
-        privacyPolicy: string
-        termsOfUse: string
-        copyright: string
-        allRightsReserved: string
-    }
-}
-
-export const translations: Record<Locale, TranslationMessages> = {
-    en: {
-        header: {
-            homeLinkAria: 'SmEl — home',
-            logoAlt: 'Smart Electric logo',
-            searchProducts: 'Search products',
-            find: 'Search',
-            account: 'Account',
-            favorites: 'Favorites',
-            cart: 'Cart',
-            language: 'Language',
-            changeLanguage: 'Change language',
-            openMenu: 'Open menu',
-            closeMenu: 'Close menu',
-            menu: 'Menu',
-            primaryNavigation: 'Primary navigation',
-        },
-        navigation: {
-            shopSections: 'Shop sections',
-            home: 'Home',
-            catalog: 'Catalog',
-            offers: 'Promotions',
-            discounts: 'Discounts',
-            payment: 'Payment',
-            delivery: 'Delivery',
-            aboutCompany: 'About us',
-        },
-        home: {
-            customerLinksAria: 'Customer information',
-            guarantees: 'Warranty',
-            certificates: 'Certificates',
-            consultations: 'Consultations',
-            aboutStore: 'About the store',
-            interiorTitle: 'Interior design tool',
-            interiorDescription: 'Choose a combination of wallpaper, socket, switch, and frame colors for your interior.',
-            chooseInterior: 'Explore interiors',
-        },
-        payment: {
-            title: 'Payment', intro: 'Information about available payment methods.',
-            individuals: 'Individuals', individualsIntro: 'Payment options for individual customers.',
-            bankCard: 'Bank card / Online payment', bankCardDescription: 'Pay for your order online using a bank card.',
-            cash: 'Cash', cashDescription: 'Payment in cash.',
-            bankTransfer: 'Bank transfer', bankTransferDescription: 'Transfer funds to a bank account using the provided bank details.',
-            businesses: 'Business customers', businessesIntro: 'Payment options for companies and entrepreneurs.',
-            invoice: 'Bank transfer by invoice', invoiceDescription: 'Payment by bank transfer based on the issued invoice.',
-            vat: 'With or without VAT', vatDescription: 'Payment can be made with or without VAT.',
-            flexible: 'Individual payment terms', deferred: 'Deferred payment may be agreed individually.',
-            partialPrepayment: 'Partial prepayment may also be agreed individually.',
-            termsNote: 'The terms are agreed with the seller when the invoice is issued.',
-            office: 'Office address', officeAddress: '73 Lesi Ukrainky Avenue, Dnipro, Ukraine.',
+            breadcrumbsLabel: 'Breadcrumb', home: 'Home', information: 'Information',
+            title: 'Payment information',
+            intro: 'Cash and non-cash payments are accepted. Payment is made in the national currency of Ukraine — the hryvnia.',
+            currencyNotice: 'Payment is made in hryvnias (UAH)',
+            optionsLabel: 'Payment options',
+            cashTitle: 'Cash payment',
+            cashDescription: 'Dear customers, you can pay for your order in cash <strong>only</strong> at our office.',
+            officeAddress: 'Dnipro, 73 Lesi Ukrainky Avenue',
+            cashlessTitle: 'Cashless payment',
+            legalTitle: 'For legal entities',
+            legalDescription: 'When a legal entity places an order, an invoice is issued and sent to the customer by available means of communication. After the invoice is paid, the goods are delivered together with the complete set of documents required for accounting.',
+            individualTitle: 'For individuals',
+            individualDescription: 'An order placed by an individual can be paid by bank transfer through any bank operating in Ukraine. The bank charges a fee according to its internal tariffs, usually about 1% of the transfer amount.',
+            validityTitle: 'Invoice validity period',
+            validityDescription: 'The invoice is valid for one banking day from the date of issue.',
+            warningTitle: 'Important',
+            warningDescription: 'If you need to pay an expired invoice, please contact us to confirm the price and product availability in stock.',
         },
         promo: {
             bannerAria: 'Smart Electric photos',
@@ -200,18 +127,23 @@ export const translations: Record<Locale, TranslationMessages> = {
             chooseInterior: 'Підібрати інтер’єр',
         },
         payment: {
-            title: 'Оплата', intro: 'Інформація про доступні способи оплати.',
-            individuals: 'Фізичним особам', individualsIntro: 'Способи оплати для приватних покупців.',
-            bankCard: 'Банківська картка / онлайн-оплата', bankCardDescription: 'Оплата замовлення банківською карткою онлайн.',
-            cash: 'Готівкою', cashDescription: 'Оплата готівкою.',
-            bankTransfer: 'Переказ за банківськими реквізитами', bankTransferDescription: 'Переказ коштів на банківський рахунок за наданими реквізитами.',
-            businesses: 'Юридичним особам', businessesIntro: 'Способи оплати для компаній та підприємців.',
-            invoice: 'Безготівкова оплата за рахунком', invoiceDescription: 'Оплата банківським переказом згідно з виставленим рахунком.',
-            vat: 'З ПДВ або без ПДВ', vatDescription: 'Можлива оплата з ПДВ або без ПДВ.',
-            flexible: 'Індивідуальні умови оплати', deferred: 'Відстрочка платежу узгоджується індивідуально.',
-            partialPrepayment: 'Часткова передоплата також узгоджується індивідуально.',
-            termsNote: 'Умови узгоджуються з продавцем під час виставлення рахунку.',
-            office: 'Адреса офісу', officeAddress: 'м. Дніпро, проспект Лесі Українки, 73.',
+            breadcrumbsLabel: 'Навігаційна стежка', home: 'На головну', information: 'Інформація',
+            title: 'Інформація про оплату',
+            intro: 'До оплати приймаються готівкові та безготівкові грошові кошти. Оплата здійснюється в національній валюті України — гривні.',
+            currencyNotice: 'Оплата проводиться в гривні (UAH)',
+            optionsLabel: 'Варіанти оплати',
+            cashTitle: 'Оплата готівкою',
+            cashDescription: 'Шановні клієнти, оплатити замовлення готівковими грошима Ви можете <strong>тільки</strong> в нашому офісі.',
+            officeAddress: 'м. Дніпро, просп. Лесі Українки, 73',
+            cashlessTitle: 'Безготівковий розрахунок',
+            legalTitle: 'Для юридичних осіб',
+            legalDescription: 'Під час оформлення замовлення клієнтами-юридичними особами формується рахунок на оплату, який передається клієнту засобами зв’язку. Після оплати рахунку здійснюється доставка товару та пакета всіх необхідних для бухгалтерії документів.',
+            individualTitle: 'Для фізичних осіб',
+            individualDescription: 'Замовлення, сформоване на фізичну особу, можна оплатити безготівковим банківським переказом через будь-який банк, що діє на території України. При цьому банк утримає комісію відповідно до своїх внутрішніх тарифів, зазвичай це близько 1% від суми переказу.',
+            validityTitle: 'Термін дії рахунку-фактури',
+            validityDescription: 'Складає 1 банківський день від дати виписки.',
+            warningTitle: 'Важливо',
+            warningDescription: 'У разі оплати простроченого рахунку необхідно зв’язатися з нами для уточнення ціни та наявності товару на складі.',
         },
         promo: {
             bannerAria: 'Фотографії Smart Electric',
@@ -285,18 +217,23 @@ export const translations: Record<Locale, TranslationMessages> = {
             chooseInterior: 'Подобрать интерьер',
         },
         payment: {
-            title: 'Оплата', intro: 'Информация о доступных способах оплаты.',
-            individuals: 'Физическим лицам', individualsIntro: 'Способы оплаты для частных покупателей.',
-            bankCard: 'Банковская карта / онлайн-оплата', bankCardDescription: 'Оплата заказа банковской картой онлайн.',
-            cash: 'Наличными', cashDescription: 'Оплата наличными.',
-            bankTransfer: 'Перевод по банковским реквизитам', bankTransferDescription: 'Перевод денежных средств на банковский счёт по предоставленным реквизитам.',
-            businesses: 'Юридическим лицам', businessesIntro: 'Способы оплаты для компаний и предпринимателей.',
-            invoice: 'Безналичная оплата по счёту', invoiceDescription: 'Оплата банковским переводом согласно выставленному счёту.',
-            vat: 'С НДС или без НДС', vatDescription: 'Возможна оплата с НДС или без НДС.',
-            flexible: 'Индивидуальные условия оплаты', deferred: 'Отсрочка платежа согласовывается индивидуально.',
-            partialPrepayment: 'Частичная предоплата также согласовывается индивидуально.',
-            termsNote: 'Условия согласовываются с продавцом при выставлении счёта.',
-            office: 'Адрес офиса', officeAddress: 'г. Днепр, проспект Леси Украинки, 73.',
+            breadcrumbsLabel: 'Навигационная цепочка', home: 'На главную', information: 'Информация',
+            title: 'Информация об оплате',
+            intro: 'К оплате принимаются наличные и безналичные денежные средства. Оплата производится в национальной валюте Украины — гривне.',
+            currencyNotice: 'Оплата производится в гривне (UAH)',
+            optionsLabel: 'Варианты оплаты',
+            cashTitle: 'Оплата наличными',
+            cashDescription: 'Уважаемые клиенты, оплатить заказ наличными деньгами Вы можете <strong>только</strong> в нашем офисе.',
+            officeAddress: 'г. Днепр, просп. Леси Украинки, 73',
+            cashlessTitle: 'Безналичный расчёт',
+            legalTitle: 'Для юридических лиц',
+            legalDescription: 'При оформлении заказа клиентами-юридическими лицами формируется счёт на оплату, который передаётся клиенту средствами связи. После оплаты счёта производится доставка товара и пакета всех необходимых для бухгалтерии документов.',
+            individualTitle: 'Для физических лиц',
+            individualDescription: 'Заказ, сформированный на физическое лицо, можно оплатить безналичным банковским переводом через любой банк, действующий на территории Украины. При этом банком будет удержана комиссия в соответствии со своими внутренними тарифами, обычно это около 1% от суммы перевода.',
+            validityTitle: 'Срок действия счёта-фактуры',
+            validityDescription: 'Составляет 1 банковский день от даты выписки.',
+            warningTitle: 'Важно',
+            warningDescription: 'В случае оплаты просроченного счёта необходимо связаться с нами для уточнения цены и наличия товара на складе.',
         },
         promo: {
             bannerAria: 'Фотографии Smart Electric',
