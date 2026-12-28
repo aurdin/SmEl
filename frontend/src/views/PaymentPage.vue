@@ -129,7 +129,7 @@ const messages = computed(() => translations[languageStore.locale].payment)
     background: #e9edf5;
     box-shadow: 7px 7px 14px #c8ced9, -7px -7px 14px #fff;
 }
-.payment-intro__icon { width: clamp(4.5rem, 7vw, 5.5rem); height: clamp(4.5rem, 7vw, 5.5rem); border-radius: 1.5rem; }
+.payment-intro__icon { width: clamp(3.5rem, 5vw, 4.1rem); height: clamp(3.5rem, 5vw, 4.1rem); border-radius: 1.1rem; }
 .payment-intro__icon svg { width: 72%; height: 72%; fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .payment-intro__icon .payment-intro__check-circle { fill: var(--payment-blue); stroke: var(--payment-blue); }
 .payment-intro__icon .payment-intro__check { stroke: white; stroke-width: 3.5; }
@@ -148,7 +148,7 @@ const messages = computed(() => translations[languageStore.locale].payment)
     box-shadow: 5px 5px 10px #c8ced9, -5px -5px 10px #fff;
     font-size: 15px;
 }
-.payment-currency__icon { display: grid; width: 2.15rem; height: 2.15rem; flex: 0 0 auto; place-items: center; border-radius: 50%; color: white; background: #2879eb; font-family: Georgia, serif; font-size: 1.45rem; font-weight: 700; }
+.payment-currency__icon { display: grid; width: 1.6rem; height: 1.6rem; flex: 0 0 auto; place-items: center; border-radius: 50%; color: white; background: #2879eb; font-family: Georgia, serif; font-size: 1.1rem; font-weight: 700; }
 .payment-grid { display: grid; grid-template-columns: .88fr 1.12fr; gap: clamp(1rem, 2vw, 1.5rem); align-items: stretch; }
 .payment-card {
     min-width: 0;
@@ -158,46 +158,46 @@ const messages = computed(() => translations[languageStore.locale].payment)
     background: #e9edf5;
     box-shadow: 9px 9px 18px #c8ced9, -9px -9px 18px #fff;
 }
-.payment-card__icon { width: 4.25rem; height: 4.25rem; margin-bottom: .5rem; border-radius: 1.2rem; }
-.payment-card__icon svg { width: 2.55rem; height: 2.55rem; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.payment-card__icon { width: 2.9rem; height: 2.9rem; margin-bottom: .5rem; border-radius: 1.2rem; }
+.payment-card__icon svg { width: 1.75rem; height: 1.75rem; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 .payment-card h2 { margin: 0 0 .75rem; color: #17233b; font-size: 18px; line-height: 1.2; }
 .payment-card__description { margin: 0; color: #28364e; font-size: 14px; line-height: 1.4; }
 .payment-card__description :deep(strong) { font-weight: 750; }
 .payment-card__address { display: flex; align-items: flex-start; gap: .7rem; margin-top: .9rem; padding-top: .75rem; border-top: 1px solid #cbd2de; }
-.payment-card__address svg { width: 1.5rem; height: 1.5rem; flex: 0 0 auto; fill: none; stroke: #52617a; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.payment-card__address svg { width: 1.15rem; height: 1.15rem; flex: 0 0 auto; fill: none; stroke: #52617a; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .payment-card__address p { margin: 0; color: #28364e; font-size: 15px; line-height: 1.4; }
 .payment-subcards { display: grid; gap: .65rem; }
 .payment-subcard { display: flex; align-items: flex-start; gap: .75rem; padding: .7rem; border: 1px solid rgba(255,255,255,.6); border-radius: 1.25rem; background: #e5eaf3; box-shadow: inset 3px 3px 7px #d0d6e0, inset -3px -3px 7px #fff; }
-.payment-subcard__icon { width: 2.8rem; height: 2.8rem; border-radius: .8rem; }
-.payment-subcard__icon svg { width: 1.65rem; height: 1.65rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.payment-subcard__icon { width: 2rem; height: 2rem; border-radius: .8rem; }
+.payment-subcard__icon svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .payment-subcard h3 { margin: 0 0 .35rem; color: #17233b; font-size: 16px; line-height: 1.25; }
 .payment-subcard p { margin: 0; color: #28364e; font-size: 14px; line-height: 1.4; }
 .payment-validity, .payment-warning { display: flex; align-items: center; gap: .8rem; padding: .7rem 1rem; border-radius: 1.2rem; }
 .payment-validity { border: 1px solid rgba(255,255,255,.75); background: #e5eaf3; box-shadow: 6px 6px 12px #c8ced9, -6px -6px 12px #fff; }
-.payment-validity__icon { width: 2.6rem; height: 2.6rem; border-radius: 50%; }
-.payment-validity__icon svg { width: 1.8rem; height: 1.8rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.payment-validity__icon { width: 1.9rem; height: 1.9rem; border-radius: 50%; }
+.payment-validity__icon svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .payment-validity h2, .payment-warning h2 { margin: 0; color: #17233b; font-size: 16px; }
 .payment-validity p, .payment-warning p { margin: .2rem 0 0; color: #28364e; font-size: 14px; line-height: 1.4; }
 .payment-warning { border: 1px solid rgba(255,255,255,.8); background: #ffedc9; box-shadow: 6px 6px 12px #c8ced9, -6px -6px 12px #fff; }
-.payment-warning__icon { display: grid; width: 2.6rem; height: 2.6rem; flex: 0 0 auto; place-items: center; border-radius: 1rem; color: white; background: #f4b323; font-size: 1.7rem; font-weight: 800; line-height: 1; }
+.payment-warning__icon { display: grid; width: 2.6rem; height: 2.6rem; flex: 0 0 auto; place-items: center; border-radius: 1rem; color: white; background: #f4b323; font-size: 1.25rem; font-weight: 800; line-height: 1; }
 @media (max-width: 850px) { .payment-grid { grid-template-columns: 1fr; } }
 @media (max-width: 540px) {
     .payment-page { gap: 1rem; padding: 1rem; }
     .payment-intro { align-items: flex-start; gap: .9rem; }
-    .payment-intro__icon { width: 4.5rem; height: 4.5rem; border-radius: 1.1rem; }
+    .payment-intro__icon { width: 3.5rem; height: 3.5rem; border-radius: .9rem; }
     .payment-intro h1 { font-size: clamp(1.65rem, 7vw, 2.1rem); }
     .payment-intro p { margin-top: .45rem; font-size: .875rem; }
     .payment-currency { gap: .7rem; padding: .65rem .8rem; border-radius: 1rem; }
-    .payment-currency__icon { width: 2.1rem; height: 2.1rem; }
+    .payment-currency__icon { width: 1.6rem; height: 1.6rem; font-size: 1.1rem; }
     .payment-card { padding: 1.1rem; border-radius: 1.25rem; }
-    .payment-card__icon { width: 3.8rem; height: 3.8rem; border-radius: 1rem; }
-    .payment-card__icon svg { width: 2.3rem; height: 2.3rem; }
+    .payment-card__icon { width: 2.9rem; height: 2.9rem; border-radius: .8rem; }
+    .payment-card__icon svg { width: 1.75rem; height: 1.75rem; }
     .payment-subcard { gap: .7rem; padding: .8rem; }
-    .payment-subcard__icon { width: 2.4rem; height: 2.4rem; }
-    .payment-subcard__icon svg { width: 1.45rem; height: 1.45rem; }
+    .payment-subcard__icon { width: 2rem; height: 2rem; }
+    .payment-subcard__icon svg { width: 1.2rem; height: 1.2rem; }
     .payment-validity, .payment-warning { align-items: flex-start; padding: .9rem; border-radius: 1rem; }
-    .payment-validity__icon, .payment-warning__icon { width: 2.4rem; height: 2.4rem; }
-    .payment-validity__icon svg { width: 1.7rem; height: 1.7rem; }
-    .payment-warning__icon { font-size: 1.9rem; }
+    .payment-validity__icon, .payment-warning__icon { width: 1.9rem; height: 1.9rem; }
+    .payment-validity__icon svg { width: 1.25rem; height: 1.25rem; }
+    .payment-warning__icon { font-size: 1.25rem; }
 }
 </style>
