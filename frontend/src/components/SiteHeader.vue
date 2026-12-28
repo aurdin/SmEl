@@ -69,7 +69,7 @@ const submitSearch = async () => {
             </RouterLink>
 
             <form
-                class="relative flex w-full min-w-0 max-w-[34rem] items-center justify-self-center rounded-full bg-[#e9eef5] py-[0.15rem] pl-[0.7rem] pr-[0.25rem] shadow-[inset_4px_4px_8px_#c8cfd7,inset_-4px_-4px_8px_#fff] max-[767px]:col-span-2 max-[767px]:col-start-1 max-[767px]:row-start-2 max-[767px]:box-border max-[767px]:max-w-none"
+                class="relative box-border flex h-[33.6px] w-full min-w-0 max-w-[34rem] items-center justify-self-center rounded-full bg-[#e9eef5] py-0 pl-[0.7rem] pr-[0.25rem] shadow-[inset_4px_4px_8px_#c8cfd7,inset_-4px_-4px_8px_#fff] max-[767px]:col-span-2 max-[767px]:col-start-1 max-[767px]:row-start-2 max-[767px]:box-border max-[767px]:max-w-none"
                 role="search"
                 @submit.prevent="submitSearch"
             >
@@ -77,7 +77,7 @@ const submitSearch = async () => {
                 <input
                     id="site-search"
                     v-model="searchQuery"
-                    class="w-full min-w-0 border-0 bg-transparent px-[0.35rem] py-[0.38rem] font-inherit text-[#25364b] outline-none placeholder:text-[#66768a] focus-visible:outline-none"
+                    class="h-full w-full min-w-0 border-0 bg-transparent px-[0.35rem] py-0 font-inherit text-[#25364b] outline-none placeholder:text-[#66768a] focus-visible:outline-none"
                     type="search"
                     :placeholder="messages.header.searchProducts"
                     autocomplete="off"
