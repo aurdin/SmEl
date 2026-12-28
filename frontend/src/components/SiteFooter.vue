@@ -197,6 +197,11 @@ onUnmounted(() => {
     margin: 0;
 }
 
+.site-footer__column:has(.site-footer__contacts-grid) > .site-footer__heading button {
+    justify-content: center;
+    text-align: center;
+}
+
 .site-footer__contacts-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
