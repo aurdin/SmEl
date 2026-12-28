@@ -37,6 +37,97 @@ interface TranslationMessages {
         chooseInterior: string
     }
     payment: {
+        breadcrumbsLabel: string
+        home: string
+        information: string
+        title: string
+        intro: string
+        currencyNotice: string
+        optionsLabel: string
+        cashTitle: string
+        cashDescription: string
+        officeAddress: string
+        cashlessTitle: string
+        legalTitle: string
+        legalDescription: string
+        individualTitle: string
+        individualDescription: string
+        validityTitle: string
+        validityDescription: string
+        warningTitle: string
+        warningDescription: string
+    }
+    promo: {
+        bannerAria: string
+        carouselRoleDescription: string
+        previousPhoto: string
+        nextPhoto: string
+        choosePhoto: string
+        showPhoto: string
+        resumeAutoplay: string
+        pauseAutoplay: string
+    }
+    footer: {
+        aria: string
+        homeLinkAria: string
+        logoAlt: string
+        description: string
+        buyers: string
+        delivery: string
+        payment: string
+        guarantees: string
+        certificates: string
+        consultation: string
+        contacts: string
+        address: string
+        openingHours: string[]
+        information: string
+        aboutStore: string
+        privacyPolicy: string
+        termsOfUse: string
+        copyright: string
+        allRightsReserved: string
+    }
+}
+
+export const translations: Record<Locale, TranslationMessages> = {
+    en: {
+        header: {
+            homeLinkAria: 'SmEl — home',
+            logoAlt: 'Smart Electric logo',
+            searchProducts: 'Search products',
+            find: 'Search',
+            account: 'Account',
+            favorites: 'Favorites',
+            cart: 'Cart',
+            language: 'Language',
+            changeLanguage: 'Change language',
+            openMenu: 'Open menu',
+            closeMenu: 'Close menu',
+            menu: 'Menu',
+            primaryNavigation: 'Primary navigation',
+        },
+        navigation: {
+            shopSections: 'Shop sections',
+            home: 'Home',
+            catalog: 'Catalog',
+            offers: 'Promotions',
+            discounts: 'Discounts',
+            payment: 'Payment',
+            delivery: 'Delivery',
+            aboutCompany: 'About us',
+        },
+        home: {
+            customerLinksAria: 'Customer information',
+            guarantees: 'Warranty',
+            certificates: 'Certificates',
+            consultations: 'Consultations',
+            aboutStore: 'About the store',
+            interiorTitle: 'Interior design tool',
+            interiorDescription: 'Choose a combination of wallpaper, socket, switch, and frame colors for your interior.',
+            chooseInterior: 'Explore interiors',
+        },
+        payment: {
             breadcrumbsLabel: 'Breadcrumb', home: 'Home', information: 'Information',
             title: 'Payment information',
             intro: 'Cash and non-cash payments are accepted. Payment is made in the national currency of Ukraine — the hryvnia.',
