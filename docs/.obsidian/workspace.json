@@ -4,16 +4,16 @@
     "type": "split",
     "children": [
       {
-        "id": "ff732bbed590f9cd",
+        "id": "8611f36e1d1af7e4",
         "type": "tabs",
         "children": [
           {
-            "id": "715dbe8000edf6d5",
+            "id": "49f1b2d99949e21d",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "AMD/AMD-021.md",
+                "file": "CONTENT/delivery/uk.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,50 +21,16 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "AMD-021"
+              "title": "uk"
             }
           },
           {
-            "id": "4725bb7d6d4441f2",
+            "id": "86da9cd8f816894a",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Уточнение согласованной части плана.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "Уточнение согласованной части плана"
-            }
-          },
-          {
-            "id": "342185c07f2635d8",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "CONTENT/payment/payment_uk.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "payment_uk"
-            }
-          },
-          {
-            "id": "b278288c5790ff07",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "CONTENT/payment/ru.md",
+                "file": "CONTENT/delivery/ru.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -76,12 +42,12 @@
             }
           },
           {
-            "id": "e0219d3dc21c3b1b",
+            "id": "3d7b9232675c81ee",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "CONTENT/payment/ru.md",
+                "file": "CONTENT/delivery/en.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -89,11 +55,10 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "ru"
+              "title": "en"
             }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "vertical"
@@ -257,11 +222,20 @@
       "bases:Создать новую базу": false
     }
   },
-  "active": "b278288c5790ff07",
+  "active": "49f1b2d99949e21d",
   "lastOpenFiles": [
-    "CONTENT/payment/payment_uk.md",
+    "CONTENT/delivery/ru.md",
+    "CONTENT/delivery/en.md",
+    "CONTENT/delivery/uk.md",
+    "Без названия 1.md",
+    "CONTENT/about/uk.md",
+    "CONTENT/delivery",
+    "CONTENT/about/ru.md",
     "CONTENT/payment/ru.md",
-    "CONTENT/payment/payment_en.md",
+    "CONTENT/about/en.md",
+    "CONTENT/payment/uk.md",
+    "CONTENT/payment/en.md",
+    "CONTENT/about",
     "Без названия.md",
     "CONTENT/payment/payment_uk.md.e1c44e94-c011-4172-aca9-4e444b75d00d.chatgptdownload",
     "Уточнение согласованной части плана.md",
