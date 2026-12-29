@@ -55,15 +55,22 @@ const emit = defineEmits<{
             <span>{{ messages.navigation.payment }}</span>
         </RouterLink>
 
-        <button class="main-navigation__item" type="button" disabled>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h12v11H3zM15 10h4l3 3v4h-7z" /><circle cx="7.5" cy="18" r="1.5" /><circle cx="18.5" cy="18" r="1.5" /></svg>
+        <RouterLink class="main-navigation__item" to="/delivery" @click="props.mobile && emit('closeMobileMenu')">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 6h12v11H3zM15 10h4l3 3v4h-7z" />
+                <circle cx="7.5" cy="18" r="1.5" />
+                <circle cx="18.5" cy="18" r="1.5" />
+            </svg>
             <span>{{ messages.navigation.delivery }}</span>
-        </button>
+        </RouterLink>
 
-        <button class="main-navigation__item" type="button" disabled>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" /></svg>
+        <RouterLink class="main-navigation__item" to="/about" @click="props.mobile && emit('closeMobileMenu')">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0-18" />
+            </svg>
             <span>{{ messages.navigation.aboutCompany }}</span>
-        </button>
+        </RouterLink>
     </nav>
 </template>
 
