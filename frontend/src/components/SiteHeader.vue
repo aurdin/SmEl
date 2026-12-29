@@ -53,7 +53,7 @@ const submitSearch = async () => {
     >
         <div class="grid grid-cols-[auto_minmax(12rem,1fr)_auto] items-center gap-[clamp(0.65rem,1.4vw,1.25rem)] max-[767px]:grid-cols-[1fr_auto] max-[767px]:gap-x-[0.85rem] max-[767px]:gap-y-[0.4rem] min-[768px]:max-[1100px]:gap-[0.8rem]">
             <RouterLink
-                class="col-[1] row-[1] inline-flex items-center gap-[0.55rem] whitespace-nowrap text-inherit no-underline"
+                class="col-1 row-1 inline-flex items-center gap-[0.55rem] whitespace-nowrap text-inherit no-underline"
                 to="/"
                 :aria-label="messages.header.homeLinkAria"
             >
@@ -69,7 +69,7 @@ const submitSearch = async () => {
             </RouterLink>
 
             <form
-                class="relative box-border flex h-[33.6px] w-full min-w-0 max-w-[34rem] items-center justify-self-center rounded-full bg-[#e9eef5] py-0 pl-[0.7rem] pr-[0.25rem] shadow-[inset_4px_4px_8px_#c8cfd7,inset_-4px_-4px_8px_#fff] max-[767px]:col-span-2 max-[767px]:col-start-1 max-[767px]:row-start-2 max-[767px]:box-border max-[767px]:max-w-none"
+                class="relative box-border flex h-[33.6px] w-full min-w-0 max-w-136 items-center justify-self-center rounded-full bg-[#e9eef5] py-0 pl-[0.7rem] pr-1 shadow-[inset_4px_4px_8px_#c8cfd7,inset_-4px_-4px_8px_#fff] max-[767px]:col-span-2 max-[767px]:col-start-1 max-[767px]:row-start-2 max-[767px]:box-border max-[767px]:max-w-none"
                 role="search"
                 @submit.prevent="submitSearch"
             >
@@ -83,7 +83,7 @@ const submitSearch = async () => {
                     autocomplete="off"
                 >
                 <button
-                    class="site-header-tooltip relative inline-flex h-[33.6px] w-[33.6px] shrink-0 items-center justify-center rounded-full border-0 bg-[#e9eef5] p-0 text-[#25364b] shadow-[4px_4px_8px_#2d3238,-3px_-3px_7px_#626a74] transition-[color,transform,box-shadow] duration-[140ms] hover:-translate-y-px hover:text-[#1769aa] hover:shadow-[6px_6px_10px_#2d3238,-4px_-4px_8px_#626a74] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-[#f0b900]"
+                    class="site-header-tooltip relative inline-flex h-[33.6px] w-[33.6px] shrink-0 items-center justify-center rounded-full border-0 bg-[#e9eef5] p-0 text-[#25364b] shadow-[4px_4px_8px_#2d3238,-3px_-3px_7px_#626a74] transition-[color,transform,box-shadow] duration-140 hover:-translate-y-px hover:text-[#1769aa] hover:shadow-[6px_6px_10px_#2d3238,-4px_-4px_8px_#626a74] focus-visible:outline-[3px_solid_#f0b900] focus-visible:outline-offset-[3px]"
                     type="submit"
                     :aria-label="messages.header.find"
                     :data-tooltip="messages.header.find"
@@ -95,9 +95,9 @@ const submitSearch = async () => {
                 </button>
             </form>
 
-            <div class="col-[3] row-[1] flex items-center justify-end gap-[clamp(0.45rem,1vw,0.8rem)] max-[767px]:col-[2] max-[767px]:row-[1] max-[767px]:gap-[0.4rem] min-[768px]:max-[1100px]:gap-[0.4rem]">
+            <div class="col-3 row-1 flex items-center justify-end gap-[clamp(0.45rem,1vw,0.8rem)] max-[767px]:col-2 max-[767px]:row-1 max-[767px]:gap-[0.4rem] min-[768px]:max-[1100px]:gap-[0.4rem]">
                 <RouterLink
-                    class="site-header-tooltip relative inline-grid h-[33.6px] w-[33.6px] shrink-0 place-items-center rounded-[0.7rem] bg-[#e9eef5] p-0 text-center text-[#25364b] no-underline shadow-[4px_4px_8px_#2d3238,-3px_-3px_7px_#626a74] transition-[color,transform,box-shadow] duration-[140ms] hover:-translate-y-px hover:text-[#1769aa] hover:shadow-[6px_6px_10px_#2d3238,-4px_-4px_8px_#626a74] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-[#f0b900]"
+                    class="site-header-tooltip relative inline-grid h-[33.6px] w-[33.6px] shrink-0 place-items-center rounded-[0.7rem] bg-[#e9eef5] p-0 text-center text-[#25364b] no-underline shadow-[4px_4px_8px_#2d3238,-3px_-3px_7px_#626a74] transition-[color,transform,box-shadow] duration-140 hover:-translate-y-px hover:text-[#1769aa] hover:shadow-[6px_6px_10px_#2d3238,-4px_-4px_8px_#626a74] focus-visible:outline-[3px_solid_#f0b900] focus-visible:outline-offset-[3px]"
                     to="/"
                     :aria-label="messages.navigation.home"
                     :data-tooltip="messages.navigation.home"
@@ -109,7 +109,7 @@ const submitSearch = async () => {
                 </RouterLink>
 
                 <button
-                    class="site-header-tooltip relative inline-grid h-[33.6px] w-[33.6px] shrink-0 place-items-center rounded-[0.7rem] border-0 bg-[#e9eef5] p-0 text-center text-[#25364b] shadow-[4px_4px_8px_#2d3238,-3px_-3px_7px_#626a74] transition-[color,transform,box-shadow] duration-[140ms] hover:-translate-y-px hover:text-[#1769aa] hover:shadow-[6px_6px_10px_#2d3238,-4px_-4px_8px_#626a74] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-[#f0b900] max-[767px]:hidden min-[768px]:max-[1100px]:h-8 min-[768px]:max-[1100px]:w-8"
+                    class="site-header-tooltip relative inline-grid h-[33.6px] w-[33.6px] shrink-0 place-items-center rounded-[0.7rem] border-0 bg-[#e9eef5] p-0 text-center text-[#25364b] shadow-[4px_4px_8px_#2d3238,-3px_-3px_7px_#626a74] transition-[color,transform,box-shadow]  hover:-translate-y-px hover:text-[#1769aa] hover:shadow-[6px_6px_10px_#2d3238,-4px_-4px_8px_#626a74] focus-visible:outline-[3px_solid_#f0b900] focus-visible:outline-offset-[3px] max-[767px]:hidden min-[768px]:max-[1100px]:h-8 min-[768px]:max-[1100px]:w-8"
                     type="button"
                     :aria-label="messages.header.account"
                     :data-tooltip="messages.header.account"
@@ -135,7 +135,7 @@ const submitSearch = async () => {
                 </span>
 
                 <button
-                    class="site-header-tooltip relative inline-grid h-[33.6px] w-[33.6px] shrink-0 place-items-center rounded-[0.7rem] border-0 bg-[#e9eef5] p-0 text-center text-[#25364b] shadow-[4px_4px_8px_#2d3238,-3px_-3px_7px_#626a74] transition-[color,transform,box-shadow] duration-[140ms] hover:-translate-y-px hover:text-[#1769aa] hover:shadow-[6px_6px_10px_#2d3238,-4px_-4px_8px_#626a74] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-[#f0b900] max-[767px]:hidden min-[768px]:max-[1100px]:h-8 min-[768px]:max-[1100px]:w-8"
+                    class="site-header-tooltip relative inline-grid h-[33.6px] w-[33.6px] shrink-0 place-items-center rounded-[0.7rem] border-0 bg-[#e9eef5] p-0 text-center text-[#25364b] shadow-[4px_4px_8px_#2d3238,-3px_-3px_7px_#626a74] transition-[color,transform,box-shadow] duration-140 hover:-translate-y-px hover:text-[#1769aa] hover:shadow-[6px_6px_10px_#2d3238,-4px_-4px_8px_#626a74] focus-visible:outline-[3px_solid_#f0b900] focus-visible:outline-offset-[3px] max-[767px]:hidden min-[768px]:max-[1100px]:h-8 min-[768px]:max-[1100px]:w-8"
                     type="button"
                     :aria-label="messages.header.cart"
                     :data-tooltip="messages.header.cart"
@@ -147,7 +147,8 @@ const submitSearch = async () => {
                             <circle cx="10" cy="20" r="1" />
                             <circle cx="18" cy="20" r="1" />
                         </svg>
-                        <span v-if="cartStore.cart" class="absolute -right-[0.65rem] -top-[0.45rem] min-w-[1.2rem] rounded-full bg-[#1769aa] px-1 py-[0.08rem] text-[0.68rem] leading-[1.2] text-white">
+                        <span v-if="cartStore.cart"
+                            class="absolute -right-[0.65rem] -top-[0.45rem] min-w-[1.2rem] rounded-full bg-[#e9eef5] px-1 py-[0.08rem] text-[0.68rem] font-semibold leading-[1.2] text-[#d32f2f] shadow-[2px_2px_4px_#c8cfd7,-2px_-2px_4px_#fff]">
                             {{ cartStore.itemsCount }}
                         </span>
                     </span>
@@ -155,7 +156,7 @@ const submitSearch = async () => {
                 </button>
 
                 <button
-                    class="site-header-tooltip relative inline-flex h-[33.6px] w-[33.6px] shrink-0 items-center justify-center rounded-[0.7rem] border-0 bg-[#e9eef5] p-0 font-bold text-[#25364b] shadow-[4px_4px_8px_#2d3238,-3px_-3px_7px_#626a74] transition-[color,transform,box-shadow] duration-[140ms] hover:-translate-y-px hover:text-[#1769aa] hover:shadow-[6px_6px_10px_#2d3238,-4px_-4px_8px_#626a74] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-[#f0b900]"
+                    class="site-header-tooltip relative inline-flex h-[33.6px] w-[33.6px] shrink-0 items-center justify-center rounded-[0.7rem] border-0 bg-[#f5f2e9] p-0 font-bold text-[#25364b] shadow-[4px_4px_8px_#2d3238,-3px_-3px_7px_#626a74] transition-[color,transform,box-shadow]  hover:-translate-y-px hover:text-[#1769aa] hover:shadow-[6px_6px_10px_#2d3238,-4px_-4px_8px_#626a74] focus-visible:outline-[3px_solid_#f0b900] focus-visible:outline-offset-[3px]"
                     type="button"
                     :aria-label="languageButtonLabel"
                     :data-tooltip="currentLanguage.name"
@@ -166,7 +167,7 @@ const submitSearch = async () => {
                 </button>
 
                 <button
-                    class="site-header-tooltip relative hidden h-[33.6px] w-[33.6px] shrink-0 items-center justify-center rounded-[0.7rem] border-0 bg-[#e9eef5] p-0 font-bold text-[#25364b] shadow-[4px_4px_8px_#2d3238,-3px_-3px_7px_#626a74] transition-[color,transform,box-shadow] duration-[140ms] hover:-translate-y-px hover:text-[#1769aa] hover:shadow-[6px_6px_10px_#2d3238,-4px_-4px_8px_#626a74] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-[#f0b900] max-[767px]:inline-flex"
+                    class="site-header-tooltip relative hidden h-[33.6px] w-[33.6px] shrink-0 items-center justify-center rounded-[0.7rem] border-0 bg-[#e9eef5] p-0 font-bold text-[#25364b] shadow-[4px_4px_8px_#2d3238,-3px_-3px_7px_#626a74] transition-[color,transform,box-shadow] hover:-translate-y-px hover:text-[#1769aa] hover:shadow-[6px_6px_10px_#2d3238,-4px_-4px_8px_#626a74] focus-visible:outline-[3px_solid_#f0b900] focus-visible:outline-offset-[3px] max-[767px]:inline-flex"
                     type="button"
                     :aria-expanded="isMobileMenuOpen"
                     aria-controls="site-navigation"

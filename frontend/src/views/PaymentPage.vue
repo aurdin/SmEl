@@ -1,11 +1,105 @@
 <script setup lang="ts">
+
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { translations } from '../config/translations'
 import { useLanguageStore } from '../stores/language'
 
+import paymentUk from '../../../docs/CONTENT/payment/uk.md?raw'
+import paymentEn from '../../../docs/CONTENT/payment/en.md?raw'
+import paymentRu from '../../../docs/CONTENT/payment/ru.md?raw'
+
 const languageStore = useLanguageStore()
-const messages = computed(() => translations[languageStore.locale].payment)
+
+const paymentFiles = {
+    uk: paymentUk,
+    en: paymentEn,
+    ru: paymentRu,
+}
+
+interface MarkdownBlock {
+    type: 'heading' | 'paragraph'
+    level?: number
+    text: string
+    html: string
+}
+
+function escapeHtml(value: string): string {
+    return value
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;')
+}
+
+function parseMarkdown(source: string): MarkdownBlock[] {
+    const blocks: MarkdownBlock[] = []
+    const lines = source.split(/\r?\n/)
+    let paragraph: string[] = []
+
+    const flushParagraph = () => {
+        if (!paragraph.length) return
+
+        const text = paragraph.join(' ').trim()
+        const html = escapeHtml(text).replace(
+            /\*\*(.+?)\*\*/g,
+            '<strong>$1</strong>',
+        )
+
+        blocks.push({ type: 'paragraph', text, html })
+        paragraph = []
+    }
+
+    for (const line of lines) {
+        const heading = line.match(/^(#{1,6})\s+(.+)$/)
+
+        if (heading) {
+            flushParagraph()
+            blocks.push({
+                type: 'heading',
+                level: heading[1].length,
+                text: heading[2].trim(),
+                html: escapeHtml(heading[2].trim()),
+            })
+        } else if (line.trim()) {
+            paragraph.push(line.trim())
+        } else {
+            flushParagraph()
+        }
+    }
+
+    flushParagraph()
+    return blocks
+}
+
+const messages = computed(() => {
+    const common = translations[languageStore.locale].payment
+    const blocks = parseMarkdown(paymentFiles[languageStore.locale])
+
+    const headings = blocks.filter(block => block.type === 'heading')
+    const paragraphs = blocks.filter(block => block.type === 'paragraph')
+
+    return {
+        ...common,
+        title: headings[0]?.text ?? '',
+        intro: paragraphs[0]?.text ?? '',
+        currencyNotice: paragraphs[1]?.text ?? '',
+        cashTitle: headings[1]?.text ?? '',
+        cashDescription: paragraphs[2]?.html ?? '',
+        officeAddress: paragraphs[3]?.text ?? '',
+        cashlessTitle: headings[2]?.text ?? '',
+        legalTitle: headings[3]?.text ?? '',
+        legalDescription: paragraphs[4]?.text ?? '',
+        individualTitle: headings[4]?.text ?? '',
+        individualDescription: paragraphs[5]?.text ?? '',
+        validityTitle: headings[5]?.text ?? '',
+        validityDescription: paragraphs[6]?.text ?? '',
+        warningTitle: headings[6]?.text ?? '',
+        warningDescription: paragraphs[7]?.text ?? '',
+    }
+})
+
 </script>
 
 <template>

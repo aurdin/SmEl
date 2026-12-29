@@ -40,6 +40,7 @@ services:
     restart: unless-stopped
     volumes:
       - ./frontend:/app
+      - ./docs:/docs:ro
       - /app/node_modules
     ports:
       - "5173:5173"
