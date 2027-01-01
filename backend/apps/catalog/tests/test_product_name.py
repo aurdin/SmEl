@@ -55,4 +55,4 @@ class ProductNameServiceTests(TestCase):
     def test_missing_optional_component_is_skipped(self):
         self.add_component(ProductNameRuleComponent.COMPONENT_MODEL, 1)
         self.product.type_model = None
-        self.assertEqual(ProductNameService.build(self.product), "")\n
+        self.assertEqual(ProductNameService.build(self.product), "")

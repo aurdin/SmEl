@@ -36,6 +36,37 @@ interface TranslationMessages {
         interiorDescription: string
         chooseInterior: string
     }
+    payment: {
+        breadcrumbsLabel: string
+        home: string
+        information: string
+        title: string
+        intro: string
+        currencyNotice: string
+        optionsLabel: string
+        cashTitle: string
+        cashDescription: string
+        officeAddress: string
+        cashlessTitle: string
+        legalTitle: string
+        legalDescription: string
+        individualTitle: string
+        individualDescription: string
+        validityTitle: string
+        validityDescription: string
+        warningTitle: string
+        warningDescription: string
+    }
+    discounts: {
+        scheduleTitle: string
+        amountHeader: string
+        discountHeader: string
+        andAbove: string
+        noSchedule: string
+        loading: string
+        apiError: string
+        retry: string
+    }
     promo: {
         bannerAria: string
         carouselRoleDescription: string
@@ -105,6 +136,35 @@ export const translations: Record<Locale, TranslationMessages> = {
             interiorTitle: 'Interior design tool',
             interiorDescription: 'Choose a combination of wallpaper, socket, switch, and frame colors for your interior.',
             chooseInterior: 'Explore interiors',
+        },
+        payment: {
+            breadcrumbsLabel: 'Breadcrumb', home: 'Home', information: 'Information',
+            title: 'Payment information',
+            intro: 'Cash and non-cash payments are accepted. Payment is made in the national currency of Ukraine — the hryvnia.',
+            currencyNotice: 'Payment is made in hryvnias (UAH)',
+            optionsLabel: 'Payment options',
+            cashTitle: 'Cash payment',
+            cashDescription: 'Dear customers, you can pay for your order in cash <strong>only</strong> at our office.',
+            officeAddress: 'Dnipro, 73 Lesi Ukrainky Avenue',
+            cashlessTitle: 'Cashless payment',
+            legalTitle: 'For legal entities',
+            legalDescription: 'When a legal entity places an order, an invoice is issued and sent to the customer by available means of communication. After the invoice is paid, the goods are delivered together with the complete set of documents required for accounting.',
+            individualTitle: 'For individuals',
+            individualDescription: 'An order placed by an individual can be paid by bank transfer through any bank operating in Ukraine. The bank charges a fee according to its internal tariffs, usually about 1% of the transfer amount.',
+            validityTitle: 'Invoice validity period',
+            validityDescription: 'The invoice is valid for one banking day from the date of issue.',
+            warningTitle: 'Important',
+            warningDescription: 'If you need to pay an expired invoice, please contact us to confirm the price and product availability in stock.',
+        },
+        discounts: {
+            scheduleTitle: 'Discount schedule',
+            amountHeader: 'Order amount, UAH',
+            discountHeader: 'Discount, %',
+            andAbove: 'and above',
+            noSchedule: 'There are currently no discounts',
+            loading: 'Loading the discount schedule…',
+            apiError: 'The discount schedule could not be loaded.',
+            retry: 'Try again',
         },
         promo: {
             bannerAria: 'Smart Electric photos',
@@ -177,6 +237,35 @@ export const translations: Record<Locale, TranslationMessages> = {
             interiorDescription: 'Підберіть поєднання кольорів шпалер, розетки, вимикача та рамки для вашого інтер’єру.',
             chooseInterior: 'Підібрати інтер’єр',
         },
+        payment: {
+            breadcrumbsLabel: 'Навігаційна стежка', home: 'На головну', information: 'Інформація',
+            title: 'Інформація про оплату',
+            intro: 'До оплати приймаються готівкові та безготівкові грошові кошти. Оплата здійснюється в національній валюті України — гривні.',
+            currencyNotice: 'Оплата проводиться в гривні (UAH)',
+            optionsLabel: 'Варіанти оплати',
+            cashTitle: 'Оплата готівкою',
+            cashDescription: 'Шановні клієнти, оплатити замовлення готівковими грошима Ви можете <strong>тільки</strong> в нашому офісі.',
+            officeAddress: 'м. Дніпро, просп. Лесі Українки, 73',
+            cashlessTitle: 'Безготівковий розрахунок',
+            legalTitle: 'Для юридичних осіб',
+            legalDescription: 'Під час оформлення замовлення клієнтами-юридичними особами формується рахунок на оплату, який передається клієнту засобами зв’язку. Після оплати рахунку здійснюється доставка товару та пакета всіх необхідних для бухгалтерії документів.',
+            individualTitle: 'Для фізичних осіб',
+            individualDescription: 'Замовлення, сформоване на фізичну особу, можна оплатити безготівковим банківським переказом через будь-який банк, що діє на території України. При цьому банк утримає комісію відповідно до своїх внутрішніх тарифів, зазвичай це близько 1% від суми переказу.',
+            validityTitle: 'Термін дії рахунку-фактури',
+            validityDescription: 'Складає 1 банківський день від дати виписки.',
+            warningTitle: 'Важливо',
+            warningDescription: 'У разі оплати простроченого рахунку необхідно зв’язатися з нами для уточнення ціни та наявності товару на складі.',
+        },
+        discounts: {
+            scheduleTitle: 'Шкала знижок',
+            amountHeader: 'Сума замовлення, грн',
+            discountHeader: 'Знижка, %',
+            andAbove: 'і більше',
+            noSchedule: 'Наразі знижки відсутні',
+            loading: 'Завантаження шкали знижок…',
+            apiError: 'Не вдалося завантажити шкалу знижок.',
+            retry: 'Спробувати ще раз',
+        },
         promo: {
             bannerAria: 'Фотографії Smart Electric',
             carouselRoleDescription: 'карусель',
@@ -247,6 +336,35 @@ export const translations: Record<Locale, TranslationMessages> = {
             interiorTitle: 'Подбор интерьера',
             interiorDescription: 'Подберите сочетание цветов обоев, розетки, выключателя и рамки для вашего интерьера.',
             chooseInterior: 'Подобрать интерьер',
+        },
+        payment: {
+            breadcrumbsLabel: 'Навигационная цепочка', home: 'На главную', information: 'Информация',
+            title: 'Информация об оплате',
+            intro: 'К оплате принимаются наличные и безналичные денежные средства. Оплата производится в национальной валюте Украины — гривне.',
+            currencyNotice: 'Оплата производится в гривне (UAH)',
+            optionsLabel: 'Варианты оплаты',
+            cashTitle: 'Оплата наличными',
+            cashDescription: 'Уважаемые клиенты, оплатить заказ наличными деньгами Вы можете <strong>только</strong> в нашем офисе.',
+            officeAddress: 'г. Днепр, просп. Леси Украинки, 73',
+            cashlessTitle: 'Безналичный расчёт',
+            legalTitle: 'Для юридических лиц',
+            legalDescription: 'При оформлении заказа клиентами-юридическими лицами формируется счёт на оплату, который передаётся клиенту средствами связи. После оплаты счёта производится доставка товара и пакета всех необходимых для бухгалтерии документов.',
+            individualTitle: 'Для физических лиц',
+            individualDescription: 'Заказ, сформированный на физическое лицо, можно оплатить безналичным банковским переводом через любой банк, действующий на территории Украины. При этом банком будет удержана комиссия в соответствии со своими внутренними тарифами, обычно это около 1% от суммы перевода.',
+            validityTitle: 'Срок действия счёта-фактуры',
+            validityDescription: 'Составляет 1 банковский день от даты выписки.',
+            warningTitle: 'Важно',
+            warningDescription: 'В случае оплаты просроченного счёта необходимо связаться с нами для уточнения цены и наличия товара на складе.',
+        },
+        discounts: {
+            scheduleTitle: 'Шкала скидок',
+            amountHeader: 'Сумма заказа, грн',
+            discountHeader: 'Скидка, %',
+            andAbove: 'и выше',
+            noSchedule: 'На данный момент скидок нет',
+            loading: 'Загрузка шкалы скидок…',
+            apiError: 'Не удалось загрузить шкалу скидок.',
+            retry: 'Попробовать ещё раз',
         },
         promo: {
             bannerAria: 'Фотографии Smart Electric',

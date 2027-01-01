@@ -49,8 +49,8 @@ const togglePanel = async (panel: 'auth' | 'cart') => {
 <style scoped>
 .shop-layout__panel {
     position: relative;
-    margin: 1.5rem clamp(1rem, 3vw, 2.75rem);
-    padding: clamp(1.25rem, 3vw, 2rem);
+    margin: 1rem clamp(1rem, 3vw, 2.75rem);
+    padding: clamp(1rem, 2.5vw, 1.6rem);
     color: #25364b;
     border-radius: 1.1rem;
     background: #e9eef5;
@@ -59,8 +59,8 @@ const togglePanel = async (panel: 'auth' | 'cart') => {
 
 .shop-layout__panel-close {
     position: absolute;
-    top: .75rem;
-    right: .75rem;
+    top: .6rem;
+    right: .6rem;
     display: grid;
     width: 2.5rem;
     height: 2.5rem;

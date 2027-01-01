@@ -61,7 +61,7 @@ onUnmounted(() => {
                 </h2>
                 <ul id="site-footer-buyers" v-show="sectionIsExpanded('buyers')" class="site-footer__list">
                     <li>{{ messages.footer.delivery }}</li>
-                    <li>{{ messages.footer.payment }}</li>
+                    <li><RouterLink to="/payment">{{ messages.footer.payment }}</RouterLink></li>
                     <li>{{ messages.footer.guarantees }}</li>
                     <li>{{ messages.footer.certificates }}</li>
                     <li>{{ messages.footer.consultation }}</li>
@@ -77,14 +77,18 @@ onUnmounted(() => {
                     </button>
                 </h2>
                 <div id="site-footer-contact-details" v-show="sectionIsExpanded('contacts')" class="site-footer__content">
-                    <ul class="site-footer__list site-footer__list--contacts">
-                        <li v-for="phone in siteContacts.phones" :key="phone.href">
-                            <a :href="`tel:${phone.href}`">{{ phone.display }}</a>
-                        </li>
-                        <li><a :href="`mailto:${siteContacts.email}`">{{ siteContacts.email }}</a></li>
-                        <li>{{ messages.footer.address }}</li>
-                        <li v-for="hours in messages.footer.openingHours" :key="hours">{{ hours }}</li>
-                    </ul>
+                    <div class="site-footer__contacts-grid">
+                        <ul class="site-footer__list site-footer__list--contacts">
+                            <li v-for="phone in siteContacts.phones" :key="phone.href">
+                                <a :href="`tel:${phone.href}`">{{ phone.display }}</a>
+                            </li>
+                            <li><a :href="`mailto:${siteContacts.email}`">{{ siteContacts.email }}</a></li>
+                        </ul>
+                        <ul class="site-footer__list site-footer__list--contacts">
+                            <li>{{ messages.footer.address }}</li>
+                            <li v-for="hours in messages.footer.openingHours" :key="hours">{{ hours }}</li>
+                        </ul>
+                    </div>
                 </div>
             </section>
 
@@ -119,10 +123,10 @@ onUnmounted(() => {
 
 <style scoped>
 .site-footer {
-    margin-top: 1.5rem;
-    padding: .65rem clamp(1rem, 3vw, 2.75rem) .35rem;
+    margin-top: 1rem;
+    padding: .4rem clamp(1rem, 3vw, 2.75rem) .2rem;
     color: #fff;
-    font-size: 14px;
+    font-size: 13px;
     line-height: 1.2;
     border-radius: 1.35rem 1.35rem 0 0;
     background: #1f2d3d;
@@ -140,8 +144,8 @@ onUnmounted(() => {
 }
 
 .site-footer__heading {
-    margin: 0 0 .85rem;
-    font-size: 14px;
+    margin: 0 0 .45rem;
+    font-size: 13px;
     line-height: 1.2;
 }
 
@@ -193,9 +197,20 @@ onUnmounted(() => {
     margin: 0;
 }
 
+.site-footer__column:has(.site-footer__contacts-grid) > .site-footer__heading button {
+    justify-content: center;
+    text-align: center;
+}
+
+.site-footer__contacts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .8rem;
+}
+
 .site-footer__list {
     display: grid;
-    gap: .5rem;
+    gap: .3rem;
     padding: 0;
     color: #b8c5d6;
     line-height: 1.2;
@@ -218,8 +233,8 @@ onUnmounted(() => {
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
     gap: 1rem;
-    margin: 1.25rem calc(clamp(1rem, 3vw, 2.75rem) * -1) 0;
-    padding: .45rem clamp(1rem, 3vw, 2.75rem);
+    margin: .65rem calc(clamp(1rem, 3vw, 2.75rem) * -1) 0;
+    padding: .25rem clamp(1rem, 3vw, 2.75rem);
     color: #fff;
     font-size: 10px;
     background: #1769aa;
@@ -255,7 +270,7 @@ onUnmounted(() => {
 
 @media (max-width: 767px) {
     .site-footer {
-        padding: .65rem 1rem .35rem;
+        padding: .45rem 1rem .25rem;
         border-radius: 1rem 1rem 0 0;
     }
 
@@ -264,7 +279,7 @@ onUnmounted(() => {
     }
 
     .site-footer__column {
-        padding: .85rem 0;
+        padding: .65rem 0;
         border-bottom: 1px solid rgb(255 255 255 / 14%);
     }
 
@@ -286,16 +301,24 @@ onUnmounted(() => {
         transform: rotate(180deg);
     }
 
-    .site-footer__content,
-    .site-footer__list {
-        padding-top: .75rem;
+    .site-footer__content {
+        padding-top: .5rem;
+    }
+
+    .site-footer__content .site-footer__contacts-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: .45rem;
+    }
+
+    .site-footer__content .site-footer__list + .site-footer__list {
+        padding-top: 0;
     }
 
     .site-footer__bottom {
         display: flex;
         flex-direction: column;
-        gap: .5rem;
-        margin: 1rem -1rem 0;
+        gap: .4rem;
+        margin: .6rem -1rem 0;
         padding: .45rem 1rem;
         font-size: 10px;
     }

@@ -45,25 +45,36 @@ const emit = defineEmits<{
             <span>{{ messages.navigation.offers }}</span>
         </button>
 
-        <button class="main-navigation__item" type="button" disabled>
+        <RouterLink
+            class="main-navigation__item"
+            to="/discounts"
+            @click="props.mobile && emit('closeMobileMenu')"
+        >
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v13H4zM8 7V5a4 4 0 0 1 8 0v2M8 13h8" /></svg>
             <span>{{ messages.navigation.discounts }}</span>
-        </button>
+        </RouterLink>
 
-        <button class="main-navigation__item" type="button" disabled>
+        <RouterLink class="main-navigation__item" to="/payment" @click="props.mobile && emit('closeMobileMenu')">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 10h18M7 15h4" /></svg>
             <span>{{ messages.navigation.payment }}</span>
-        </button>
+        </RouterLink>
 
-        <button class="main-navigation__item" type="button" disabled>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h12v11H3zM15 10h4l3 3v4h-7z" /><circle cx="7.5" cy="18" r="1.5" /><circle cx="18.5" cy="18" r="1.5" /></svg>
+        <RouterLink class="main-navigation__item" to="/delivery" @click="props.mobile && emit('closeMobileMenu')">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 6h12v11H3zM15 10h4l3 3v4h-7z" />
+                <circle cx="7.5" cy="18" r="1.5" />
+                <circle cx="18.5" cy="18" r="1.5" />
+            </svg>
             <span>{{ messages.navigation.delivery }}</span>
-        </button>
+        </RouterLink>
 
-        <button class="main-navigation__item" type="button" disabled>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" /></svg>
+        <RouterLink class="main-navigation__item" to="/about" @click="props.mobile && emit('closeMobileMenu')">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0-18" />
+            </svg>
             <span>{{ messages.navigation.aboutCompany }}</span>
-        </button>
+        </RouterLink>
     </nav>
 </template>
 
@@ -71,8 +82,8 @@ const emit = defineEmits<{
 .main-navigation {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: clamp(.65rem, 1.4vw, 1.2rem);
-    padding: .6rem clamp(1rem, 3vw, 2.75rem);
+    gap: clamp(.4rem, .9vw, .75rem);
+    padding: .75rem clamp(1rem, 3vw, 2.75rem);
 }
 
 .main-navigation--mobile { display: none; }
@@ -80,15 +91,18 @@ const emit = defineEmits<{
 .main-navigation__item {
     display: inline-flex;
     min-width: 0;
-    height: 2.1rem;
+    width: max-content;
+    max-width: 100%;
+    justify-self: center;
+    height: 33.6px;
     box-sizing: border-box;
     align-items: center;
     justify-content: center;
-    gap: .55rem;
+    gap: .3rem;
     padding: 0 .65rem;
     color: #2b3b50;
     font: inherit;
-    font-size: .9rem;
+    font-size: 13px;
     font-weight: 650;
     line-height: 1.2;
     text-align: center;
@@ -103,8 +117,8 @@ const emit = defineEmits<{
 button.main-navigation__item { cursor: not-allowed; }
 
 .main-navigation__item svg {
-    width: 1.2rem;
-    height: 1.2rem;
+    width: 1.05rem;
+    height: 1.05rem;
     flex: 0 0 auto;
     fill: none;
     stroke: currentColor;
@@ -142,7 +156,7 @@ button.main-navigation__item { cursor: not-allowed; }
 
 @media (min-width: 768px) and (max-width: 1100px) {
     .main-navigation { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .main-navigation__item { height: 2rem; }
+    .main-navigation__item { height: 33.6px; }
 }
 
 @media (max-width: 767px) {
@@ -151,8 +165,8 @@ button.main-navigation__item { cursor: not-allowed; }
     .main-navigation--mobile {
         grid-template-columns: minmax(0, 1fr);
         gap: .3rem;
-        margin-top: .9rem;
-        padding: .75rem;
+        margin-top: .5rem;
+        padding: .45rem;
         border-radius: 1rem;
         background: #515862;
         box-shadow: inset 4px 4px 8px #25292e, inset -4px -4px 8px #4d545d;
@@ -161,7 +175,10 @@ button.main-navigation__item { cursor: not-allowed; }
     .main-navigation--mobile.main-navigation--mobile-open { display: grid; }
 
     .main-navigation--mobile .main-navigation__item {
-        height: 2.5rem;
+        height: 33.6px;
+        width: 100%;
+        max-width: none;
+        justify-self: stretch;
         justify-content: flex-start;
     }
 }

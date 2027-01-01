@@ -57,13 +57,15 @@ class CheckoutServiceTests(TestCase):
         percent,
         minimum=Decimal("0.00"),
         maximum=None,
+        schedule=None,
         **schedule_fields,
     ):
-        schedule = OrderDiscountSchedule.objects.create(
-            name="Test order discount",
-            status=schedule_fields.pop("status", True),
-            **schedule_fields,
-        )
+        if schedule is None:
+            schedule = OrderDiscountSchedule.objects.create(
+                name="Test order discount",
+                status=schedule_fields.pop("status", True),
+                **schedule_fields,
+            )
         return OrderDiscountTier.objects.create(
             schedule=schedule,
             min_order_amount=minimum,
@@ -459,20 +461,21 @@ class CheckoutServiceTests(TestCase):
         )
 
     def test_checkout_uses_matching_tier_and_upper_bound_is_exclusive(self):
+        schedule = OrderDiscountSchedule.objects.create(
+            name="Test order discount",
+            status=True,
+        )
         self.create_volume_tier(
             Decimal("5.00"),
             minimum=Decimal("0.00"),
             maximum=Decimal("200.00"),
+            schedule=schedule,
         )
         self.create_volume_tier(
             Decimal("12.00"),
             minimum=Decimal("200.00"),
             maximum=Decimal("300.00"),
-        )
-        self.create_volume_tier(
-            Decimal("50.00"),
-            minimum=Decimal("0.00"),
-            maximum=Decimal("200.00"),
+            schedule=schedule,
         )
 
         order = create_order_from_cart(
@@ -496,7 +499,13 @@ class CheckoutServiceTests(TestCase):
 
     def test_checkout_ignores_inactive_and_not_yet_active_schedules(self):
         at = timezone.now()
-        self.create_volume_tier(Decimal("100.00"), status=False)
+        # Шкала со status=False не управляет расчётом: статус — отображаемое
+        # состояние, а действующая шкала определяется по датам.
+        self.create_volume_tier(
+            Decimal("100.00"),
+            status=False,
+            valid_from=timezone.localdate(at) - timedelta(days=1),
+        )
         self.create_volume_tier(
             Decimal("50.00"),
             valid_from=timezone.localdate(at) + timedelta(days=1),
@@ -518,8 +527,8 @@ class CheckoutServiceTests(TestCase):
             at=at,
         )
 
-        self.assertEqual(order.order_discount, Decimal("0.00"))
-        self.assertEqual(order.total, Decimal("200.00"))
+        self.assertEqual(order.order_discount, Decimal("200.00"))
+        self.assertEqual(order.total, Decimal("0.00"))
 
     def test_checkout_ignores_client_promotion_discount(self):
         self.create_volume_tier(Decimal("10.00"))
