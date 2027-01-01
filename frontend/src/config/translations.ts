@@ -57,6 +57,16 @@ interface TranslationMessages {
         warningTitle: string
         warningDescription: string
     }
+    discounts: {
+        scheduleTitle: string
+        amountHeader: string
+        discountHeader: string
+        andAbove: string
+        noSchedule: string
+        loading: string
+        apiError: string
+        retry: string
+    }
     promo: {
         bannerAria: string
         carouselRoleDescription: string
@@ -145,6 +155,16 @@ export const translations: Record<Locale, TranslationMessages> = {
             validityDescription: 'The invoice is valid for one banking day from the date of issue.',
             warningTitle: 'Important',
             warningDescription: 'If you need to pay an expired invoice, please contact us to confirm the price and product availability in stock.',
+        },
+        discounts: {
+            scheduleTitle: 'Discount schedule',
+            amountHeader: 'Order amount, UAH',
+            discountHeader: 'Discount, %',
+            andAbove: 'and above',
+            noSchedule: 'There are currently no discounts',
+            loading: 'Loading the discount schedule…',
+            apiError: 'The discount schedule could not be loaded.',
+            retry: 'Try again',
         },
         promo: {
             bannerAria: 'Smart Electric photos',
@@ -236,6 +256,16 @@ export const translations: Record<Locale, TranslationMessages> = {
             warningTitle: 'Важливо',
             warningDescription: 'У разі оплати простроченого рахунку необхідно зв’язатися з нами для уточнення ціни та наявності товару на складі.',
         },
+        discounts: {
+            scheduleTitle: 'Шкала знижок',
+            amountHeader: 'Сума замовлення, грн',
+            discountHeader: 'Знижка, %',
+            andAbove: 'і більше',
+            noSchedule: 'Наразі знижки відсутні',
+            loading: 'Завантаження шкали знижок…',
+            apiError: 'Не вдалося завантажити шкалу знижок.',
+            retry: 'Спробувати ще раз',
+        },
         promo: {
             bannerAria: 'Фотографії Smart Electric',
             carouselRoleDescription: 'карусель',
@@ -325,6 +355,16 @@ export const translations: Record<Locale, TranslationMessages> = {
             validityDescription: 'Составляет 1 банковский день от даты выписки.',
             warningTitle: 'Важно',
             warningDescription: 'В случае оплаты просроченного счёта необходимо связаться с нами для уточнения цены и наличия товара на складе.',
+        },
+        discounts: {
+            scheduleTitle: 'Шкала скидок',
+            amountHeader: 'Сумма заказа, грн',
+            discountHeader: 'Скидка, %',
+            andAbove: 'и выше',
+            noSchedule: 'На данный момент скидок нет',
+            loading: 'Загрузка шкалы скидок…',
+            apiError: 'Не удалось загрузить шкалу скидок.',
+            retry: 'Попробовать ещё раз',
         },
         promo: {
             bannerAria: 'Фотографии Smart Electric',

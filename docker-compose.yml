@@ -32,6 +32,26 @@ services:
       db:
         condition: service_healthy
 
+  discount-scheduler:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: smel-discount-scheduler
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./backend:/app
+    depends_on:
+      db:
+        condition: service_healthy
+    entrypoint: []
+    command: >
+      sh -c "while true; do
+      python manage.py sync_order_discount_schedules || echo 'sync_order_discount_schedules failed';
+      sleep 60;
+      done"
+
   frontend:
     build:
       context: ./frontend

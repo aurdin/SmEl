@@ -1,13 +1,13 @@
 from decimal import Decimal
 
-from django.db.models import Q
+from django.db.models import F, Q
 from django.utils import timezone
 
 from apps.prices.models import (
     Currency,
     Discount,
     ExchangeRate,
-    OrderDiscountTier,
+    OrderDiscountSchedule,
     Price,
     Prices,
 )
@@ -106,11 +106,85 @@ def convert_amount(amount, rate):
     return (amount / rate).quantize(Decimal("0.01"))
 
 
+def get_active_order_discount_schedule(on_date=None):
+    """Return the single order discount schedule active on ``on_date``.
+
+    The schedule is resolved purely by calendar dates and priority rules, not
+    by ``OrderDiscountSchedule.status`` (which is only a display/sync state):
+
+    * ``valid_from`` is inclusive; ``NULL`` means no start restriction.
+    * ``valid_to`` is inclusive; ``NULL`` means no end restriction.
+    * Among matching schedules the one with the latest ``valid_from`` wins;
+      a non-null ``valid_from`` outranks a ``NULL`` one.
+    * Ties are broken by later ``created_at`` and then by larger ``pk``.
+    """
+    on_date = on_date or timezone.localdate()
+    return (
+        OrderDiscountSchedule.objects.filter(
+            Q(valid_from__isnull=True) | Q(valid_from__lte=on_date)
+        )
+        .filter(Q(valid_to__isnull=True) | Q(valid_to__gte=on_date))
+        .order_by(
+            F("valid_from").asc(nulls_first=True),
+            "created_at",
+            "pk",
+        )
+        .last()
+    )
+
+
+def get_order_discount_tiers(schedule):
+    """Return tiers of ``schedule`` ordered by ascending minimum amount."""
+    if schedule is None:
+        return []
+    return list(schedule.tiers.order_by("min_order_amount", "pk"))
+
+
+def select_order_discount_tier(schedule, subtotal_uah):
+    """Select the tier of ``schedule`` matching ``subtotal_uah``.
+
+    Tier ranges are half-open ``[min_order_amount, max_order_amount)``. The
+    upper bound of the last tier (highest ``min_order_amount``) is inclusive:
+    an amount equal to it uses that tier's standard discount, while an amount
+    above it requires an individual discount (no automatic tier applies).
+    """
+    if schedule is None:
+        return None
+    tiers = get_order_discount_tiers(schedule)
+    if not tiers:
+        return None
+
+    last_tier = tiers[-1]
+    if (
+        last_tier.max_order_amount is not None
+        and subtotal_uah >= last_tier.max_order_amount
+    ):
+        if subtotal_uah == last_tier.max_order_amount:
+            return last_tier
+        return None
+
+    for tier in tiers:
+        if subtotal_uah < tier.min_order_amount:
+            continue
+        if (
+            tier.max_order_amount is not None
+            and subtotal_uah >= tier.max_order_amount
+        ):
+            continue
+        return tier
+    return None
+
+
 def calculate_order_volume_discount(*, subtotal, currency, exchange_rate, at=None):
-    """Calculate the best active order tier discount in the order currency.
+    """Calculate the active order volume tier discount in the order currency.
 
     Tier thresholds are stored in UAH, while order amounts are stored in the
     selected currency. ExchangeRate.rate is UAH per one quote currency unit.
+
+    The active schedule is resolved by dates/priority, then the matching tier
+    of that schedule is applied. If the subtotal exceeds the upper bound of
+    the last tier, an individual discount is required and ``0.00`` is returned
+    so the order total keeps the pre-agreed amount.
     """
     subtotal = Decimal(subtotal)
     if subtotal <= 0:
@@ -123,26 +197,8 @@ def calculate_order_volume_discount(*, subtotal, currency, exchange_rate, at=Non
         subtotal_uah *= exchange_rate.rate
 
     on_date = timezone.localdate(at)
-    tier = (
-        OrderDiscountTier.objects.filter(
-            schedule__status=True,
-            min_order_amount__lte=subtotal_uah,
-        )
-        .filter(
-            Q(max_order_amount__isnull=True)
-            | Q(max_order_amount__gt=subtotal_uah)
-        )
-        .filter(
-            Q(schedule__valid_from__isnull=True)
-            | Q(schedule__valid_from__lte=on_date)
-        )
-        .filter(
-            Q(schedule__valid_to__isnull=True)
-            | Q(schedule__valid_to__gte=on_date)
-        )
-        .order_by("-discount_percent", "min_order_amount", "pk")
-        .first()
-    )
+    schedule = get_active_order_discount_schedule(on_date)
+    tier = select_order_discount_tier(schedule, subtotal_uah)
     if tier is None:
         return Decimal("0.00")
 

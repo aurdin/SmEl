@@ -6,7 +6,12 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from apps.prices.models import Prices
-from apps.prices.services import normalize_article, select_base_price
+from apps.prices.services import (
+    get_active_order_discount_schedule,
+    get_order_discount_tiers,
+    normalize_article,
+    select_base_price,
+)
 
 
 class PricePagination(PageNumberPagination):
@@ -48,6 +53,45 @@ class PriceListView(APIView):
         page = paginator.paginate_queryset(prices, request)
         results = [serialize_price(item) for item in page]
         return paginator.get_paginated_response(results)
+
+
+class DiscountScheduleView(APIView):
+    permission_classes = (AllowAny,)
+
+    def get(self, request):
+        schedule = get_active_order_discount_schedule()
+        if schedule is None:
+            return Response(
+                {
+                    "has_schedule": False,
+                    "name": None,
+                    "note": "",
+                    "tiers": [],
+                },
+                status=status.HTTP_200_OK,
+            )
+
+        tiers = [
+            {
+                "min_order_amount": str(tier.min_order_amount),
+                "max_order_amount": (
+                    str(tier.max_order_amount)
+                    if tier.max_order_amount is not None
+                    else None
+                ),
+                "discount_percent": str(tier.discount_percent),
+            }
+            for tier in get_order_discount_tiers(schedule)
+        ]
+        return Response(
+            {
+                "has_schedule": True,
+                "name": schedule.name,
+                "note": schedule.note,
+                "tiers": tiers,
+            },
+            status=status.HTTP_200_OK,
+        )
 
 
 class CurrentPriceView(APIView):

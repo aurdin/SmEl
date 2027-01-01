@@ -4,33 +4,16 @@
     "type": "split",
     "children": [
       {
-        "id": "8611f36e1d1af7e4",
+        "id": "2b72f499a1efb5ac",
         "type": "tabs",
         "children": [
           {
-            "id": "49f1b2d99949e21d",
+            "id": "de618b66c6de9282",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "CONTENT/delivery/uk.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "uk"
-            }
-          },
-          {
-            "id": "86da9cd8f816894a",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "CONTENT/delivery/ru.md",
+                "file": "CONTENT/discounts/ru.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -39,23 +22,6 @@
               },
               "icon": "lucide-file",
               "title": "ru"
-            }
-          },
-          {
-            "id": "3d7b9232675c81ee",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "CONTENT/delivery/en.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "en"
             }
           }
         ]
@@ -222,11 +188,14 @@
       "bases:Создать новую базу": false
     }
   },
-  "active": "49f1b2d99949e21d",
+  "active": "de618b66c6de9282",
   "lastOpenFiles": [
+    "CONTENT/discounts/uk.md",
+    "CONTENT/discounts/ru.md",
+    "CONTENT/discounts/en.md",
     "CONTENT/delivery/ru.md",
-    "CONTENT/delivery/en.md",
     "CONTENT/delivery/uk.md",
+    "CONTENT/delivery/en.md",
     "Без названия 1.md",
     "CONTENT/about/uk.md",
     "CONTENT/delivery",

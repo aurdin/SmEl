@@ -72,4 +72,4 @@ class ProductSerializerTests(TestCase):
         data = ProductSerializer(self.product).data
         self.assertIsNone(data["model"])
         self.assertIsNone(data["brand"])
-        self.assertIsNone(data["color"])\n
+        self.assertIsNone(data["color"])
